@@ -90,23 +90,9 @@ pkgver() {
 prepare() {
   cd "${_srcdir}"
 
-  # Older upstream Linux syncEngine shims did not re-export
-  # takeOpenTabSyncCounts and setOpenTabsSynced, which browser code compiled
-  # into the Linux bundle imports. Add the missing re-exports if needed.
-  # Upstream later moved the shim to apps/desktop, leaving apps/linux as a
-  # symlink, so check both paths.
-  local ui_sync
-  for ui_sync in apps/desktop/src/syncEngine.ts apps/linux/src/syncEngine.ts; do
-    [[ -f "${ui_sync}" ]] || continue
-    if ! grep -q 'takeOpenTabSyncCounts' "${ui_sync}"; then
-      grep -q '^export const takeSnapshotWrites = engine\.takeSnapshotWrites;' "${ui_sync}" || {
-        error "PKGBUILD: could not find the syncEngine re-export to patch in ${ui_sync}"
-        return 1
-      }
-      sed -i 's/^export const takeSnapshotWrites = engine\.takeSnapshotWrites;/&\nexport const takeOpenTabSyncCounts = engine.takeOpenTabSyncCounts;\nexport const setOpenTabsSynced = engine.setOpenTabsSynced;/' \
-        "${ui_sync}"
-    fi
-  done
+  # Upstream's desktop syncEngine shim now defines setOpenTabsSynced itself
+  # and no bundled code imports either missing re-export from it, so do not
+  # patch it: adding them back causes duplicate export build failures.
 
   # The upstream uBO seeder launches the staged Chrome with the normal
   # user-namespace sandbox. GitHub's Arch container blocks unprivileged user
