@@ -40,29 +40,43 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          # A push can contain several commits; discover needs every SHA in
+          # github.event.before..after, not just HEAD and its parent.
+          fetch-depth: 0
       - id: list
         env:
           EVENT: ${{ github.event_name }}
           TARGET_PKG: ${{ inputs.package }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.event.after }}
         run: |
           full=false
           packages=""
 
-          if [ "$EVENT" = "schedule" ] || [ "$TARGET_PKG" = "all" ]; then
-            full=true
-            packages="$(find packages -mindepth 2 -maxdepth 2 -type f -name PKGBUILD -printf '%h\n' | sed 's#^packages/##' | sort)"
-          elif [ -n "$TARGET_PKG" ]; then
-            packages="$(tr ',' '\n' <<< "$TARGET_PKG" | tr -d ' ' | sed '/^$/d')"
-          elif git rev-parse --verify "HEAD^" >/dev/null 2>&1; then
-            packages="$(git diff --name-only "HEAD^" HEAD | \
+          changed_packages() {
+            git diff --name-only "$@" | \
               sed -n 's#^packages/\([^/]*\)/.*#\1#p' | \
               sort -u | \
               while read -r p; do
                 if [ -f "packages/$p/PKGBUILD" ]; then
                   printf '%s\n' "$p"
                 fi
-              done)"
+              done
+          }
+
+          if [ "$EVENT" = "schedule" ] || [ "$TARGET_PKG" = "all" ]; then
+            full=true
+            packages="$(find packages -mindepth 2 -maxdepth 2 -type f -name PKGBUILD -printf '%h\n' | sed 's#^packages/##' | sort)"
+          elif [ -n "$TARGET_PKG" ]; then
+            packages="$(tr ',' '\n' <<< "$TARGET_PKG" | tr -d ' ' | sed '/^$/d')"
+          elif [ "$EVENT" = "push" ] &&
+               [ -n "${BASE_SHA:-}" ] &&
+               [ -n "${HEAD_SHA:-}" ] &&
+               git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null &&
+               git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            packages="$(changed_packages "$BASE_SHA" "$HEAD_SHA")"
+          elif git rev-parse --verify "HEAD^" >/dev/null 2>&1; then
+            packages="$(changed_packages HEAD^ HEAD)"
           else
             full=true
             packages="$(find packages -mindepth 2 -maxdepth 2 -type f -name PKGBUILD -printf '%h\n' | sed 's#^packages/##' | sort)"
