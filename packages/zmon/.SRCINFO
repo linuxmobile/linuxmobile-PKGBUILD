@@ -1,6 +1,6 @@
 pkgbase = zmon
 	pkgdesc = Native Linux system monitor that groups processes by app
-	pkgver = 0.0.1.r102.gee90f62
+	pkgver = 0.0.1.r111.g0689d12
 	pkgrel = 1
 	url = https://github.com/dagimg-dot/zmon
 	arch = x86_64
