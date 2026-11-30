@@ -23,6 +23,25 @@ sha256sums=('SKIP')
 
 _srcdir="$pkgname"
 
+prepare() {
+  cd "$_srcdir"
+
+  # The native Wayland backend of nanoui is still an unpublished local
+  # checkout. Use the latest release, whose GTK backend also runs on Wayland.
+  sed -i \
+    -e '/nanoui with its native Wayland backend/d' \
+    -e 's|\.path = "\.\./\.\./rando/nanoui-src/nanoui-wayland",|.url = "git+https://github.com/justrach/nanoui?ref=v0.14.13#29bd2f37b347a8cc9f81b0c38b52580d73eeb92c",\n            .hash = "nanoui-0.14.13-we0KMYBiZwDUWsln0omuafR20TJoXw46X5GZmFoxamJk",|' \
+    build.zig.zon
+
+  # Released nanoui does not declare the -Dwayland option; Zig 0.17 rejects
+  # unknown options passed to a dependency.
+  sed -i \
+    -e '/Windows on Wayland straight from nanoui/d' \
+    -e '/const wayland = b\.option/d' \
+    -e 's/, \.wayland = wayland//' \
+    build.zig
+}
+
 pkgver() {
   cd "$_srcdir" || return 1
   if [[ ! -d .git ]]; then
