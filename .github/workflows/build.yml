@@ -261,7 +261,7 @@ jobs:
           # A client can sync the old db just before a publish and only start
           # downloading after we have replaced the assets. Keep the previous
           # archives around briefly so those downloads do not 404.
-          ASSET_GRACE_HOURS: '24'
+          ASSET_GRACE_HOURS: "24"
         run: |
           gh release view repo >/dev/null 2>&1 || gh release create repo --title "linuxmobile repository" --notes "Rolling pacman repository."
 

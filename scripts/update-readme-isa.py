@@ -28,6 +28,7 @@ PAYLOADS = {
     "kernwatch": "Rust",
     "ladybird": "Upstream Debian package",
     "lui": "Zig",
+    "luciole": "Meson/C++",
     "mdrs": "Rust",
     "microsoft-edge-beta": "Upstream Debian package",
     "monocode": "Rust",
