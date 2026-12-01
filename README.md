@@ -43,39 +43,40 @@ After that, remove the AUR repository from `pacman.conf` and from `yay` or `paru
 The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata does not encode an ISA level, so pacman will not prevent installation on an older x86-64 processor. Do not install this repository on a CPU that lacks x86-64-v3 support.
 
 <!-- BEGIN GENERATED PACKAGE ISA STATUS -->
-| Package                    | Payload / build           | x86-64-v3 status                              |
-| -------------------------- | ------------------------- | --------------------------------------------- |
-| antigravity-cli            | Upstream binary archive   | Upstream binary; not guaranteed               |
-| ardia                      | Upstream binary archive   | Upstream binary; not guaranteed               |
-| agentty                    | CMake/C++                 | Enforced by CI (ELF ISA note)                 |
-| blurcam                    | CMake/C++                 | Enforced by CI (ELF ISA note)                 |
-| chromium-widevine-helper   | Python / assets           | n/a (`any`)                                   |
-| cressida                   | Meson/C++                 | Enforced by CI (ELF ISA note)                 |
-| frame                      | Rust                      | Enforced by CI (ELF ISA note)                 |
-| hibiki                     | Rust                      | Enforced by CI (ELF ISA note)                 |
-| isocast                    | Rust                      | Enforced by CI (ELF ISA note)                 |
-| kernwatch                  | Rust                      | Enforced by CI (ELF ISA note)                 |
-| ladybird                   | Upstream Debian package   | Upstream binary; not guaranteed               |
-| lui                        | Zig                       | v3 target selected; GNU ISA note not asserted |
-| mdrs                       | Rust                      | Enforced by CI (ELF ISA note)                 |
-| microsoft-edge-beta        | Upstream Debian package   | Upstream binary; not guaranteed               |
-| monocode                   | Rust                      | Enforced by CI (ELF ISA note)                 |
-| monstar                    | Zig                       | v3 target selected; GNU ISA note not asserted |
-| multiviewer                | Upstream Electron archive | Upstream binary; not guaranteed               |
-| netwatch                   | Rust                      | Enforced by CI (ELF ISA note)                 |
-| obs-pipewire-audio-capture | CMake/C++                 | Enforced by CI (ELF ISA note)                 |
-| omalive                    | Rust                      | Enforced by CI (ELF ISA note)                 |
-| omatuner                   | Rust                      | Enforced by CI (ELF ISA note)                 |
-| oxfmt                      | Rust                      | Enforced by CI (ELF ISA note)                 |
-| ps_mem                     | Python                    | n/a (`any`)                                   |
-| rgrc                       | Rust                      | Enforced by CI (ELF ISA note)                 |
-| rhun                       | Assembly                  | Review required; ISA audit/tuning pending     |
-| rlottie                    | CMake/C++                 | Enforced by CI (ELF ISA note)                 |
-| rune                       | Rust, Zig                 | Enforced by CI (ELF ISA note)                 |
-| sonora                     | Rust                      | Enforced by CI (ELF ISA note)                 |
-| strata                     | Rust                      | Enforced by CI (ELF ISA note)                 |
-| syswatch                   | Rust                      | Enforced by CI (ELF ISA note)                 |
-| zmon                       | Zig                       | v3 target selected; GNU ISA note not asserted |
+| Package | Payload / build | x86-64-v3 status |
+| -------------------------- | --------------- | ---------------- |
+| antigravity-cli | Upstream binary archive | Upstream binary; not guaranteed |
+| ardia | Upstream binary archive | Upstream binary; not guaranteed |
+| agentty | CMake/C++ | Enforced by CI (ELF ISA note) |
+| blurcam | CMake/C++ | Enforced by CI (ELF ISA note) |
+| chromium-widevine-helper | Python / assets | n/a (`any`) |
+| cressida | Meson/C++ | Enforced by CI (ELF ISA note) |
+| frame | Rust | Enforced by CI (ELF ISA note) |
+| hibiki | Rust | Enforced by CI (ELF ISA note) |
+| isocast | Rust | Enforced by CI (ELF ISA note) |
+| kernwatch | Rust | Enforced by CI (ELF ISA note) |
+| ladybird | Upstream Debian package | Upstream binary; not guaranteed |
+| lui | Zig | v3 target selected; GNU ISA note not asserted |
+| luciole | Meson/C++ | Enforced by CI (ELF ISA note) |
+| mdrs | Rust | Enforced by CI (ELF ISA note) |
+| microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
+| monocode | Rust | Enforced by CI (ELF ISA note) |
+| monstar | Zig | v3 target selected; GNU ISA note not asserted |
+| multiviewer | Upstream Electron archive | Upstream binary; not guaranteed |
+| netwatch | Rust | Enforced by CI (ELF ISA note) |
+| obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
+| omalive | Rust | Enforced by CI (ELF ISA note) |
+| omatuner | Rust | Enforced by CI (ELF ISA note) |
+| oxfmt | Rust | Enforced by CI (ELF ISA note) |
+| ps_mem | Python | n/a (`any`) |
+| rgrc | Rust | Enforced by CI (ELF ISA note) |
+| rhun | Assembly | Review required; ISA audit/tuning pending |
+| rlottie | CMake/C++ | Enforced by CI (ELF ISA note) |
+| rune | Rust, Zig | Enforced by CI (ELF ISA note) |
+| sonora | Rust | Enforced by CI (ELF ISA note) |
+| strata | Rust | Enforced by CI (ELF ISA note) |
+| syswatch | Rust | Enforced by CI (ELF ISA note) |
+| zmon | Zig | v3 target selected; GNU ISA note not asserted |
 <!-- END GENERATED PACKAGE ISA STATUS -->
 
 <!-- BEGIN GENERATED PACKAGE ISA NOTE -->
