@@ -83,6 +83,7 @@ build() {
   meson setup build \
     --prefix=/usr \
     --buildtype=release \
+    -Dwerror=false \
     -Db_ndebug=true \
     -Dtests=disabled \
     -Dbuild_revision="$(git rev-parse --short=9 HEAD)"
