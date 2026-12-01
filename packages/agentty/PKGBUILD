@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=agentty
-pkgver=0.9.66
+pkgver=0.9.68
 pkgrel=1
 pkgdesc='Fast native C++ coding agent harness for the terminal'
 _simdjson_ver=3.10.1
@@ -33,7 +33,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
   "simdjson-${_simdjson_ver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v${_simdjson_ver}.tar.gz"
 )
-sha256sums=('9b9842d6368d17ec319018816c4660b1ab41429e832812747cd52b95628ead02'
+sha256sums=('31fe93d206733c92b1e9340295415ca0b6ad613f19b450879c64e9d03d7841ce'
             '1e8f881cb2c0f626c56cd3665832f1e97b9d4ffc648ad9e1067c134862bba060')
 
 _srcdir="${pkgname}-${pkgver}"
