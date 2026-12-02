@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=luciole
-pkgver=0.1.0.r613.g3a954869b
+pkgver=0.1.0.r627.gaadff3072
 pkgrel=1
 pkgdesc='Native Wayland file manager with fast previews, tabs, split view and Miller columns'
 arch=('x86_64')

@@ -9,7 +9,6 @@
 # review: source is built locally, but this repository does not currently guarantee v3.
 
 antigravity-cli|upstream||Upstream binary archive; not rebuilt by this repository.
-ardia|upstream||ArdiaCore Chromium and bundled CLI runtimes are supplied as upstream prebuilt binaries; this package does not rebuild them.
 agentty|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 blurcam|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 chromium-widevine-helper|any||Python helper and extension assets; arch=any.
@@ -21,7 +20,6 @@ kernwatch|required||Rust source build with x86-64-v3 target and linker flags.
 ladybird|upstream||Upstream Ubuntu binary repackaged for pacman; not rebuilt by this repository.
 lui|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 luciole|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
-mdrs|required||Rust source build with x86-64-v3 target and linker flags.
 microsoft-edge-beta|upstream||Upstream Debian binary; not rebuilt by this repository.
 monocode|required||Rust source build with x86-64-v3 target and linker flags.
 monstar|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.

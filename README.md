@@ -46,7 +46,6 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | Package | Payload / build | x86-64-v3 status |
 | -------------------------- | --------------- | ---------------- |
 | antigravity-cli | Upstream binary archive | Upstream binary; not guaranteed |
-| ardia | Upstream binary archive | Upstream binary; not guaranteed |
 | agentty | CMake/C++ | Enforced by CI (ELF ISA note) |
 | blurcam | CMake/C++ | Enforced by CI (ELF ISA note) |
 | chromium-widevine-helper | Python / assets | n/a (`any`) |
@@ -58,7 +57,6 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | ladybird | Upstream Debian package | Upstream binary; not guaranteed |
 | lui | Zig | v3 target selected; GNU ISA note not asserted |
 | luciole | Meson/C++ | Enforced by CI (ELF ISA note) |
-| mdrs | Rust | Enforced by CI (ELF ISA note) |
 | microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
 | monocode | Rust | Enforced by CI (ELF ISA note) |
 | monstar | Zig | v3 target selected; GNU ISA note not asserted |

@@ -18,7 +18,6 @@ NOTE_END = "<!-- END GENERATED PACKAGE ISA NOTE -->"
 PAYLOADS = {
     "antigravity-cli": "Upstream binary archive",
     "agentty": "CMake/C++",
-    "ardia": "Upstream binary archive",
     "blurcam": "CMake/C++",
     "chromium-widevine-helper": "Python / assets",
     "cressida": "Meson/C++",
@@ -29,7 +28,6 @@ PAYLOADS = {
     "ladybird": "Upstream Debian package",
     "lui": "Zig",
     "luciole": "Meson/C++",
-    "mdrs": "Rust",
     "microsoft-edge-beta": "Upstream Debian package",
     "monocode": "Rust",
     "monstar": "Zig",

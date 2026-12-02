@@ -26,7 +26,6 @@
 #
 # package	kind	source	tag-prefix	options
 antigravity-cli	antigravity	-	-	-
-ardia	vcs	-	-	-
 agentty	github	agentty-org/agentty	v	-
 blurcam	github	r3dg0d/blurcam	v	-
 chromium-widevine-helper	widevine	GloriousEggroll/chromium-widevine-helper	-	-
@@ -38,7 +37,6 @@ kernwatch	github	matthart1983/kernwatch	v	-
 ladybird	ladybird	-	-	-
 lui	lui	lukeflo/lui	-	-
 luciole	vcs	-	-	-
-mdrs	github	NicKoehler/mediafire_rs	v	-
 microsoft-edge-beta	edge	-	-	-
 monocode	vcs	-	-	-
 monstar	github	rockorager/monstar	v	-
