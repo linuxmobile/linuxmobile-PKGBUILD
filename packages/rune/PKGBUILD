@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=rune
-pkgver=0.0.0_dev_524
+pkgver=0.0.0_dev_528
 pkgrel=1
 pkgdesc='Native OpenCode desktop client built on Rune'
 arch=('x86_64')
@@ -43,7 +43,7 @@ source=(
   "${_srcdir}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
   "https://ziglang.org/download/${_zig_version}/${_zig_archive}"
 )
-sha256sums=('136d03a8b3158b7d6b1eab65609305e324266a3efc954458bd6e8b531ecfd134'
+sha256sums=('a2358243ac2c8b81b720b5457424d1fac4650267e905f7b1e203fe56118a7570'
             '1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026')
 
 prepare() {
@@ -77,8 +77,14 @@ package() {
   cd "$_srcdir"
 
   install -Dm755 target/release-quick/opencode-desktop "$pkgdir/usr/bin/opencode-rune"
-  install -Dm644 apps/desktop/assets/icon/icon-1024.png \
-    "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/opencode-rune.png"
+
+  # Dev-channel OpenCode icon set, installed at the standard hicolor sizes.
+  # hicolor/index.theme stops at 512x512, so a lone 1024x1024 file is ignored
+  # by GTK/KDE loaders and the launcher falls back to a missing-image icon.
+  for size in 16 22 24 32 48 64 96 128 192 256 512; do
+    install -Dm644 "$startdir/icons/opencode-rune-${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/opencode-rune.png"
+  done
 
   install -d "$pkgdir/usr/share/applications"
   cat > "$pkgdir/usr/share/applications/opencode-rune.desktop" <<EOF
@@ -87,6 +93,7 @@ Type=Application
 Name=OpenCode (Rune)
 Exec=opencode-rune %u
 Icon=opencode-rune
+StartupWMClass=opencode-rune
 Categories=Development;
 Terminal=false
 MimeType=x-scheme-handler/opencode-rune;

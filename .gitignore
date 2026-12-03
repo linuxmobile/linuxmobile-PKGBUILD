@@ -2,6 +2,9 @@
 packages/*/src/
 packages/*/pkg/
 packages/*/*/
+# ...but keep hand-maintained packaging assets such as icon sets
+!packages/*/icons/
+!packages/*/icons/**
 packages/*/*.pkg.tar.*
 packages/*/*.src.tar.*
 packages/*/*.log
