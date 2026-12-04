@@ -28,6 +28,7 @@ PAYLOADS = {
     "ladybird": "Upstream Debian package",
     "lui": "Zig",
     "luciole": "Meson/C++",
+    "mandara-shell": "Rust",
     "microsoft-edge-beta": "Upstream Debian package",
     "monocode": "Rust",
     "monstar": "Zig",

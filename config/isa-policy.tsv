@@ -20,6 +20,7 @@ kernwatch|required||Rust source build with x86-64-v3 target and linker flags.
 ladybird|upstream||Upstream Ubuntu binary repackaged for pacman; not rebuilt by this repository.
 lui|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 luciole|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
+mandara-shell|required||Rust source build with x86-64-v3 target and linker flags.
 microsoft-edge-beta|upstream||Upstream Debian binary; not rebuilt by this repository.
 monocode|required||Rust source build with x86-64-v3 target and linker flags.
 monstar|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.

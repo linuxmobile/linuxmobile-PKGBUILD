@@ -57,6 +57,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | ladybird | Upstream Debian package | Upstream binary; not guaranteed |
 | lui | Zig | v3 target selected; GNU ISA note not asserted |
 | luciole | Meson/C++ | Enforced by CI (ELF ISA note) |
+| mandara-shell | Rust | Enforced by CI (ELF ISA note) |
 | microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
 | monocode | Rust | Enforced by CI (ELF ISA note) |
 | monstar | Zig | v3 target selected; GNU ISA note not asserted |
