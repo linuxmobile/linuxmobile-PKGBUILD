@@ -21,6 +21,7 @@ PAYLOADS = {
     "blurcam": "CMake/C++",
     "chromium-widevine-helper": "Python / assets",
     "cressida": "Meson/C++",
+    "discord": "Upstream Phoenix payload (patched)",
     "frame": "Rust",
     "hibiki": "Rust",
     "isocast": "Rust",
