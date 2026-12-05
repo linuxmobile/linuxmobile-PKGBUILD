@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=monocode-git
-pkgver=0.16.0.r1612.g51d9444
+pkgver=0.16.0.r1613.gcd2118e
 pkgrel=1
 pkgdesc='MonoCode GUI for coding agents (GPUI build)'
 arch=('x86_64')

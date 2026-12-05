@@ -1,6 +1,6 @@
 pkgbase = monocode-git
 	pkgdesc = MonoCode GUI for coding agents (GPUI build)
-	pkgver = 0.16.0.r1612.g51d9444
+	pkgver = 0.16.0.r1613.gcd2118e
 	pkgrel = 1
 	url = https://github.com/linuxmobile/monocode
 	arch = x86_64

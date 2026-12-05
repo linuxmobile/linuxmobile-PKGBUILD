@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=rune
-pkgver=0.0.0_dev_533
+pkgver=0.0.0_dev_541
 pkgrel=1
 pkgdesc='Native OpenCode desktop client built on Rune'
 arch=('x86_64')
@@ -43,7 +43,7 @@ source=(
   "${_srcdir}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
   "https://ziglang.org/download/${_zig_version}/${_zig_archive}"
 )
-sha256sums=('2379905b6daeb2dab6e6cff2ce7d2050ca42112a5bffaa795e876abe7d8cf3b4'
+sha256sums=('212016b6e561852474414350534fa8b1903ef3a26d0d789bca433f1a8f63e0c3'
             '1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026')
 
 prepare() {
