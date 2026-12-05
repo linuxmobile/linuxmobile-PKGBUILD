@@ -33,6 +33,7 @@ chromium-widevine-helper	widevine	GloriousEggroll/chromium-widevine-helper	-	-
 cressida	vcs	-	-	-
 discord	discord	-	-	-
 frame	github	66HEX/frame	-	-
+gitframe	github	hiroaqii/gitframe	v	-
 hibiki	github	linuxmobile/hibiki	v	-
 isocast	vcs	-	-	-
 kernwatch	github	matthart1983/kernwatch	v	-
@@ -57,4 +58,5 @@ rune	github	anomalyco/opencode-rune	v	prerelease
 sonora	github	sonorahq/sonora	v	-
 strata	github	lgse/strata	v	-
 syswatch	github	matthart1983/syswatch	v	-
+ziggity	github	simoarpe/ziggity	v	-
 zmon	vcs	-	-	-

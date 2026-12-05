@@ -1,0 +1,33 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=gitframe
+pkgver=0.1.13
+pkgrel=1
+pkgdesc='Terminal workspace for reviewing Git changes, browsing source, and exploring history'
+arch=('x86_64')
+url='https://github.com/hiroaqii/gitframe'
+license=('MIT')
+depends=('git' 'glibc')
+makedepends=('zig')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('0dffa5cd18be29cc0325efb35044db983e3ccec66998392b9f6605304edb803f')
+
+_srcdir="${pkgname}-${pkgver}"
+
+prepare() {
+  cd "$_srcdir"
+  zig build --fetch -Dsyntax-provider=none
+}
+
+build() {
+  cd "$_srcdir"
+  zig build -Doptimize=ReleaseSafe -Dcpu=x86_64_v3 -Dsyntax-provider=none \
+    --prefix "$srcdir/build" \
+    --cache-dir "$srcdir/.zig-cache"
+}
+
+package() {
+  cd "$_srcdir"
+  install -Dm755 "$srcdir/build/bin/gitframe" "$pkgdir/usr/bin/gitframe"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/${pkgname}/README.md"
+}

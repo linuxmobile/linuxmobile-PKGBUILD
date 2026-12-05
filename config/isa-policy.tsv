@@ -15,6 +15,7 @@ chromium-widevine-helper|any||Python helper and extension assets; arch=any.
 cressida|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
 discord|upstream||Upstream Phoenix client payload, patched in place; not rebuilt by this repository.
 frame|required||Rust source build with x86-64-v3 target and linker flags.
+gitframe|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 hibiki|required||Rust source build with x86-64-v3 target and linker flags.
 isocast|required||Rust source build with x86-64-v3 target; LTO is disabled by its recipe.
 kernwatch|required||Rust source build with x86-64-v3 target and linker flags.
@@ -39,4 +40,5 @@ rune|required||Rust source build with pinned Zig for libghostty-vt, using x86-64
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 strata|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.
+ziggity|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 zmon|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.

@@ -1,0 +1,33 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=ziggity
+pkgver=0.73.0
+pkgrel=1
+pkgdesc='Fast terminal UI for Git, written in Zig'
+arch=('x86_64')
+url='https://github.com/simoarpe/ziggity'
+license=('MIT')
+depends=('git' 'glibc')
+makedepends=('zig')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('00abe7cea5a2f88b9121968ece0a307041a99042a7708e4894cd3125312fd972')
+
+_srcdir="${pkgname}-${pkgver}"
+
+prepare() {
+  cd "$_srcdir"
+  zig build --fetch
+}
+
+build() {
+  cd "$_srcdir"
+  zig build -Doptimize=ReleaseSafe -Dcpu=x86_64_v3 \
+    --prefix "$srcdir/build" \
+    --cache-dir "$srcdir/.zig-cache"
+}
+
+package() {
+  cd "$_srcdir"
+  install -Dm755 "$srcdir/build/bin/ziggity" "$pkgdir/usr/bin/ziggity"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/${pkgname}/README.md"
+}

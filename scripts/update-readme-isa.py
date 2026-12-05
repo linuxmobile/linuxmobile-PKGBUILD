@@ -23,6 +23,7 @@ PAYLOADS = {
     "cressida": "Meson/C++",
     "discord": "Upstream Phoenix payload (patched)",
     "frame": "Rust",
+    "gitframe": "Zig",
     "hibiki": "Rust",
     "isocast": "Rust",
     "kernwatch": "Rust",
@@ -47,6 +48,7 @@ PAYLOADS = {
     "sonora": "Rust",
     "strata": "Rust",
     "syswatch": "Rust",
+    "ziggity": "Zig",
     "zmon": "Zig",
 }
 
