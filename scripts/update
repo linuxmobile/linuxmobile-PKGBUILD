@@ -365,6 +365,22 @@ def latest_antigravity(entry: Entry) -> Latest:
     return Latest(version=version.replace("-", "_", 1))
 
 
+def latest_discord(entry: Entry) -> Latest:
+    del entry
+    manifest_url = (
+        "https://updates.discord.com/distributions/phoenix/manifests/latest"
+        "?platform=linux&arch=x64&channel=development"
+    )
+    try:
+        full = json.loads(http_get(manifest_url))["full"]
+        version = ".".join(str(part) for part in full["host_version"])
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise UpdateError(f"invalid Discord Phoenix manifest: {exc}") from exc
+    if not version:
+        raise UpdateError("Discord Phoenix manifest has no host version")
+    return Latest(version=version)
+
+
 def latest_edge(entry: Entry) -> Latest:
     del entry
     listing = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-beta/"
@@ -472,6 +488,8 @@ def latest_for(entry: Entry) -> Latest:
         return latest_vcs(entry, pkgbuild)
     if entry.kind == "antigravity":
         return latest_antigravity(entry)
+    if entry.kind == "discord":
+        return latest_discord(entry)
     if entry.kind == "edge":
         return latest_edge(entry)
     if entry.kind == "ladybird":

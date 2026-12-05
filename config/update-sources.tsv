@@ -7,6 +7,7 @@
 #   github       newest tag in a GitHub repository
 #   vcs          clone the PKGBUILD's git+ source and run its pkgver() function
 #   antigravity  read the official Antigravity CLI release manifest
+#   discord      read Discord's Phoenix desktop release manifest
 #   edge         read the Microsoft Edge beta package directory
 #   ladybird     read Ladybird's rolling alpha release manifest
 #   multiviewer  read the official MultiViewer download page
@@ -30,6 +31,7 @@ agentty	github	agentty-org/agentty	v	-
 blurcam	github	r3dg0d/blurcam	v	-
 chromium-widevine-helper	widevine	GloriousEggroll/chromium-widevine-helper	-	-
 cressida	vcs	-	-	-
+discord	discord	-	-	-
 frame	github	66HEX/frame	-	-
 hibiki	github	linuxmobile/hibiki	v	-
 isocast	vcs	-	-	-

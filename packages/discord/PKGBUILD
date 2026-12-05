@@ -1,0 +1,86 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=discord
+pkgver=2.0.2
+pkgrel=1
+_patcher_commit=f4ba800b0ab81b22495ac8a162972565d339a7c2
+_patcher=DiscordPhoenixPatcher-$_patcher_commit
+pkgdesc="All-in-one voice and text chat for communities (Phoenix client, account gate patched out)"
+arch=('x86_64')
+url="https://discord.com"
+license=('custom:proprietary')
+depends=(
+  'alsa-lib'
+  'at-spi2-core'
+  'cairo'
+  'cups'
+  'dbus'
+  'expat'
+  'gcc-libs'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'libpulse'
+  'libx11'
+  'libxcb'
+  'libxcomposite'
+  'libxdamage'
+  'libxext'
+  'libxfixes'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxrandr'
+  'mesa'
+  'nspr'
+  'nss'
+  'pango'
+  'systemd-libs'
+)
+makedepends=(
+  'brotli'
+  'nodejs'
+)
+optdepends=('pipewire-pulse: PulseAudio server for voice')
+conflicts=('discord-bin' 'discord-development' 'discord-development-bin')
+replaces=('discord-bin' 'discord-development-bin')
+options=('!strip')
+source=("discord-$pkgver.distro::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro"
+        "$_patcher.tar.gz::https://github.com/Vendicated/DiscordPhoenixPatcher/archive/$_patcher_commit.tar.gz"
+        "patch-phoenix.ts"
+        "com.discord.libdiscord.desktop")
+sha256sums=('5689e6479bdccb547030349b3475df98b37b9874ed751b6d927ea683888ff084'
+            'f8037955ff3afa2a83818b74cac993128a921d88595085242908841840a2440b'
+            'de226b747db13a969198165f14fea33f7b034471b1a60b8ae8adbdcbe1085ae4'
+            '0a785d42f7fa3b99593647231ce3c5171c199c82eaf4c1e2576140dcdb5f2299')
+
+prepare() {
+  cd "$srcdir"
+  mkdir -p app
+  brotli -dc "discord-$pkgver.distro" | tar -x --no-same-owner --strip-components=1 -C app files
+}
+
+build() {
+  cd "$srcdir"
+  node patch-phoenix.ts "$_patcher" "$srcdir/app/bin/DiscordDevelopment" x86_64
+}
+
+package() {
+  cd "$srcdir"
+
+  # Ship Discord's own tree unchanged: the launcher finds bin/ and lib/ relative
+  # to itself, so only the /usr/bin entry and the desktop file are repackaged.
+  # The desktop id must stay com.discord.libdiscord: Phoenix scans for an entry
+  # named discord.desktop, treats it as the Electron client and then refuses to
+  # take over discord:// links.
+  install -d "$pkgdir/opt/$pkgname"
+  cp -a app/. "$pkgdir/opt/$pkgname/"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/bin/DiscordDevelopment" "$pkgdir/usr/bin/$pkgname"
+
+  install -d "$pkgdir/usr/share/icons"
+  cp -a app/share/icons/hicolor "$pkgdir/usr/share/icons/"
+
+  install -Dm644 com.discord.libdiscord.desktop "$pkgdir/usr/share/applications/com.discord.libdiscord.desktop"
+  install -Dm644 app/share/doc/discord-phoenix/ThirdPartyNotices.html \
+    "$pkgdir/usr/share/licenses/$pkgname/ThirdPartyNotices.html"
+}

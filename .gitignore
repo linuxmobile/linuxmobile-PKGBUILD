@@ -19,6 +19,7 @@ packages/*/*.txz
 packages/*/*.zip
 packages/*/*.7z
 packages/*/*.deb
+packages/*/*.distro
 packages/*/*.rpm
 packages/*/*.AppImage
 packages/*/*.appimage

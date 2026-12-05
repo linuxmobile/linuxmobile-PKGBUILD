@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+GenericName=Internet Messenger
+Comment=All-in-one voice and text chat for communities
+Exec=discord %u
+Icon=com.discord.libdiscord
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupNotify=true
+StartupWMClass=com.discord.libdiscord
+MimeType=x-scheme-handler/discord;
