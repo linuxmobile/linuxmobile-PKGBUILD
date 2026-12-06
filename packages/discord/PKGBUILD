@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=discord
-pkgver=2.0.2
+pkgver=2.0.100825
 pkgrel=1
 _patcher_commit=f4ba800b0ab81b22495ac8a162972565d339a7c2
 _patcher=DiscordPhoenixPatcher-$_patcher_commit
@@ -47,7 +47,7 @@ source=("discord-$pkgver.distro::https://development.dl2.discordapp.net/distro/p
         "$_patcher.tar.gz::https://github.com/Vendicated/DiscordPhoenixPatcher/archive/$_patcher_commit.tar.gz"
         "patch-phoenix.ts"
         "com.discord.libdiscord.desktop")
-sha256sums=('5689e6479bdccb547030349b3475df98b37b9874ed751b6d927ea683888ff084'
+sha256sums=('0d7c2f8b1e672ef96e0ed293e3a52b7ff204bc97ee136a5787fdfe57bdda5402'
             'f8037955ff3afa2a83818b74cac993128a921d88595085242908841840a2440b'
             'de226b747db13a969198165f14fea33f7b034471b1a60b8ae8adbdcbe1085ae4'
             '0a785d42f7fa3b99593647231ce3c5171c199c82eaf4c1e2576140dcdb5f2299')
