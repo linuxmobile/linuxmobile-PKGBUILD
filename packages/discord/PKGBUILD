@@ -78,6 +78,14 @@ package() {
   ln -s "/opt/$pkgname/bin/discord-phoenix" "$pkgdir/usr/bin/$pkgname"
 
   install -Dm644 com.discord.libdiscord.desktop "$pkgdir/usr/share/applications/com.discord.libdiscord.desktop"
+
+  # The desktop file points Icon= at com.discord.libdiscord, but current
+  # Phoenix distros no longer ship share/icons, so carry the icon set here.
+  for size in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "$startdir/icons/hicolor/${size}x${size}/apps/com.discord.libdiscord.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/com.discord.libdiscord.png"
+  done
+
   install -Dm644 app/share/doc/discord-phoenix/ThirdPartyNotices.html \
     "$pkgdir/usr/share/licenses/$pkgname/ThirdPartyNotices.html"
 }
