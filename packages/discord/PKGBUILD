@@ -60,7 +60,7 @@ prepare() {
 
 build() {
   cd "$srcdir"
-  node patch-phoenix.ts "$_patcher" "$srcdir/app/bin/DiscordDevelopment" x86_64
+  node patch-phoenix.ts "$_patcher" "$srcdir/app/bin/discord-phoenix" x86_64
 }
 
 package() {
@@ -75,10 +75,7 @@ package() {
   cp -a app/. "$pkgdir/opt/$pkgname/"
 
   install -d "$pkgdir/usr/bin"
-  ln -s "/opt/$pkgname/bin/DiscordDevelopment" "$pkgdir/usr/bin/$pkgname"
-
-  install -d "$pkgdir/usr/share/icons"
-  cp -a app/share/icons/hicolor "$pkgdir/usr/share/icons/"
+  ln -s "/opt/$pkgname/bin/discord-phoenix" "$pkgdir/usr/bin/$pkgname"
 
   install -Dm644 com.discord.libdiscord.desktop "$pkgdir/usr/share/applications/com.discord.libdiscord.desktop"
   install -Dm644 app/share/doc/discord-phoenix/ThirdPartyNotices.html \
