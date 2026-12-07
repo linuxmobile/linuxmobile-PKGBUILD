@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=ladybird
-pkgver=2026.49.1
+pkgver=2026.49.2
 pkgrel=1
 pkgdesc='Independent web browser with its own engine'
 arch=('x86_64')
@@ -39,7 +39,7 @@ depends=(
   'xcb-util-renderutil'
 )
 source=("ladybird-${pkgver}-${_debsuffix}_amd64.deb::https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${pkgver}-${_debsuffix}_amd64.deb")
-sha256sums=('eec27c32c6c34787b19d29fc1f7b9a09325c17a4f575e646d61065546d807745')
+sha256sums=('894184306c1be05abd5a1d8802241c0c04f479b9c40a159b51e825f13d73e209')
 
 prepare() {
   mkdir -p "$_srcdir"
