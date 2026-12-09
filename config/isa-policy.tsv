@@ -27,6 +27,7 @@ microsoft-edge-beta|upstream||Upstream Debian binary; not rebuilt by this reposi
 monocode|required||Rust source build with x86-64-v3 target and linker flags.
 monstar|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 multiviewer|upstream||Upstream Electron binary archive; not rebuilt by this repository.
+nest|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 netwatch|required||Rust source build with x86-64-v3 target and linker flags.
 obs-pipewire-audio-capture|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 omalive|required||Rust source build with x86-64-v3 target and linker flags.
@@ -34,6 +35,7 @@ omatuner|required||Rust source build with x86-64-v3 target and linker flags.
 oxfmt|required||Rust source build with x86-64-v3 target and linker flags.
 ps_mem|any||Python script; arch=any.
 rgrc|required||Rust source build with x86-64-v3 target and linker flags.
+resona|required||C engine and Python app; engine built with x86-64-v3 compiler and linker flags.
 rhun|review||Hand-written assembly build; instruction-set usage is not audited or pinned here.
 rlottie|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 rune|required||Rust source build with pinned Zig for libghostty-vt, using x86-64-v3 target and linker flags.

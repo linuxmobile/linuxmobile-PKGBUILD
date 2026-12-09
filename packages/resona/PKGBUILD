@@ -1,0 +1,61 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=resona
+pkgver=2.5.0
+pkgrel=1
+pkgdesc='Spatial audio, psychoacoustic bass, smart EQ and surround upmix for PipeWire'
+arch=('x86_64')
+url='https://github.com/noble6/resona'
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'hicolor-icon-theme'
+  'libatomic'
+  'libpulse'
+  'pipewire'
+  'pipewire-audio'
+  'pipewire-pulse'
+  'pyside6'
+  'python'
+  'python-numpy'
+  'qt6-declarative'
+  'qt6-svg'
+  'systemd'
+  'wireplumber'
+)
+makedepends=('gcc' 'make')
+optdepends=(
+  'python-cryptography: verify signed in-app updates'
+  'bluez: Bluetooth audio auto-connect'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('331384ad43c827d0b7835bbdc9994264614b6fa07c67b110f86d5f253585f1b4')
+
+_srcdir="${pkgname}-${pkgver}"
+
+build() {
+  cd "$_srcdir"
+  make -C engine CFLAGS="$CFLAGS -ffast-math -fno-finite-math-only $LDFLAGS"
+}
+
+package() {
+  cd "$_srcdir"
+
+  install -Dm755 engine/resona.so "$pkgdir/usr/lib/resona/resona.so"
+
+  install -dm755 "$pkgdir/usr/share/resona"
+  cp -r app/main.py app/resona app/qml app/fonts app/icons "$pkgdir/usr/share/resona/"
+  find "$pkgdir/usr/share/resona" -type d -name __pycache__ -prune -exec rm -rf {} +
+
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/resona" <<'SH'
+#!/bin/sh
+export RESONA_PLUGIN=/usr/lib/resona/resona.so
+exec python3 /usr/share/resona/main.py "$@"
+SH
+
+  install -Dm644 app/icons/resona.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/resona.svg"
+  install -Dm644 packaging/resona.desktop "$pkgdir/usr/share/applications/resona.desktop"
+  install -Dm644 packaging/io.github.resona.Resona.metainfo.xml "$pkgdir/usr/share/metainfo/io.github.resona.Resona.metainfo.xml"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 app/fonts/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

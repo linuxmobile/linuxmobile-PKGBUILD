@@ -64,6 +64,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | monocode | Rust | Enforced by CI (ELF ISA note) |
 | monstar | Zig | v3 target selected; GNU ISA note not asserted |
 | multiviewer | Upstream Electron archive | Upstream binary; not guaranteed |
+| nest | CMake/C++ | Enforced by CI (ELF ISA note) |
 | netwatch | Rust | Enforced by CI (ELF ISA note) |
 | obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
 | omalive | Rust | Enforced by CI (ELF ISA note) |
@@ -71,6 +72,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | oxfmt | Rust | Enforced by CI (ELF ISA note) |
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
+| resona | Python, C | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
 | rlottie | CMake/C++ | Enforced by CI (ELF ISA note) |
 | rune | Rust, Zig | Enforced by CI (ELF ISA note) |

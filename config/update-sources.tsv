@@ -46,6 +46,7 @@ microsoft-edge-beta	edge	-	-	-
 monocode	vcs	-	-	-
 monstar	github	rockorager/monstar	v	-
 multiviewer	multiviewer	-	-	-
+nest	github	yunscryy/nest	v	-
 netwatch	github	matthart1983/netwatch	v	-
 obs-pipewire-audio-capture	github	dimtpap/obs-pipewire-audio-capture	-	-
 omalive	github	kierangraham/omalive	v	-
@@ -53,6 +54,7 @@ omatuner	github	rthoms334/omatuner	v	-
 oxfmt	github	oxc-project/oxc	oxfmt_v	-
 ps_mem	github	pixelb/ps_mem	v	-
 rgrc	vcs	-	-	-
+resona	github	noble6/resona	v	-
 rhun	github	vshvedov/rhun	v	-
 rlottie	github	Samsung/rlottie	v	-
 rune	github	anomalyco/opencode-rune	v	prerelease
