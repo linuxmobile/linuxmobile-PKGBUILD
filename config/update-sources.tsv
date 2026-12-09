@@ -7,7 +7,8 @@
 #   github       newest tag in a GitHub repository
 #   vcs          clone the PKGBUILD's git+ source and run its pkgver() function
 #   antigravity  read the official Antigravity CLI release manifest
-#   discord      read Discord's Phoenix desktop release manifest
+#   discord      read Discord's Phoenix desktop release manifest and
+#                DiscordPhoenixPatcher HEAD (the account-gate patcher)
 #   edge         read the Microsoft Edge beta package directory
 #   ladybird     read Ladybird's rolling alpha release manifest
 #   multiviewer  read the official MultiViewer download page

@@ -8,9 +8,34 @@ if (!patcher || !binary) {
     throw new Error("usage: patch-phoenix.ts <patcher-source-dir> <binary> [abi]");
 }
 
-const { patchPhoenixHost } = await import(pathToFileURL(`${patcher}/src/lib/apk/native.ts`).href);
+const { patchPhoenixHost } = await import(pathToFileURL(`${patcher}/src/native/host.ts`).href);
 
 const bytes = readFileSync(binary);
-const { offset, length } = patchPhoenixHost(bytes, abi);
+const result = patchPhoenixHost(bytes, abi);
+// Current patchers return every patched offset; older ones returned a single offset.
+const offsets: number[] = result.offsets ?? (result.offset !== undefined ? [result.offset] : []);
+if (!offsets.length) {
+    throw new Error("Phoenix patcher reported no patched offsets; refusing to ship an unpatched binary");
+}
+
+// Fail the build if the patch did not actually land in the buffer being
+// written back, instead of silently shipping the pristine binary. The stubs
+// are the patcher's per-architecture "return true" sequences.
+const returnTrue: Record<string, number[]> = {
+    "x86_64": [0xb0, 0x01, 0xc3],
+    "arm64-v8a": [0x20, 0x00, 0x80, 0x52, 0xc0, 0x03, 0x5f, 0xd6],
+    "armeabi-v7a": [0x01, 0x20, 0x70, 0x47]
+};
+const stub = returnTrue[abi];
+if (stub) {
+    for (const offset of offsets) {
+        if (!stub.every((byte, index) => bytes[offset + index] === byte)) {
+            throw new Error(`Phoenix patch did not land at 0x${offset.toString(16)}`);
+        }
+    }
+}
+
 writeFileSync(binary, bytes);
-console.log(`Patched ${binary} at 0x${offset.toString(16)} (${length} bytes)`);
+console.log(
+    `Patched ${binary} at ${offsets.map(offset => `0x${offset.toString(16)}`).join(", ")} (${result.length} bytes each)`
+);

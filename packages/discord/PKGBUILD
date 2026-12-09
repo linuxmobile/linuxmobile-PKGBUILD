@@ -1,8 +1,8 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=discord
 pkgver=2.0.101081
-pkgrel=1
-_patcher_commit=f4ba800b0ab81b22495ac8a162972565d339a7c2
+pkgrel=2
+_patcher_commit=839a0ad57e7e70b14f6f64bd3693b9b46e478e03
 _patcher=DiscordPhoenixPatcher-$_patcher_commit
 pkgdesc="All-in-one voice and text chat for communities (Phoenix client, account gate patched out)"
 arch=('x86_64')
@@ -48,8 +48,8 @@ source=("discord-$pkgver.distro::https://development.dl2.discordapp.net/distro/p
         "patch-phoenix.ts"
         "com.discord.libdiscord.desktop")
 sha256sums=('2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6'
-            'f8037955ff3afa2a83818b74cac993128a921d88595085242908841840a2440b'
-            'de226b747db13a969198165f14fea33f7b034471b1a60b8ae8adbdcbe1085ae4'
+            'abb65f4400b70d3dd8ae1ad32bd9a0a47d0dd4c4023afcc2fc63e92f079fc8a3'
+            '080cce68143df320495ad81ba8b5ff13ae2e46090031b702931527b7b32a8e8b'
             '0a785d42f7fa3b99593647231ce3c5171c199c82eaf4c1e2576140dcdb5f2299')
 
 prepare() {

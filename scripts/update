@@ -378,7 +378,12 @@ def latest_discord(entry: Entry) -> Latest:
         raise UpdateError(f"invalid Discord Phoenix manifest: {exc}") from exc
     if not version:
         raise UpdateError("Discord Phoenix manifest has no host version")
-    return Latest(version=version)
+    # The account gate moves independently of the Discord version (for
+    # example in 2.0.101024), so track the patcher HEAD alongside it.
+    # Leaving _patcher_commit pinned while bumping pkgver silently ships
+    # a binary whose gate the old patcher no longer patches.
+    patcher = git_remote_head("Vendicated/DiscordPhoenixPatcher")
+    return Latest(version=version, vars={"_patcher_commit": patcher})
 
 
 def latest_edge(entry: Entry) -> Latest:
