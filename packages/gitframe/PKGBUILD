@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=gitframe
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc='Terminal workspace for reviewing Git changes, browsing source, and exploring history'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('git' 'glibc')
 makedepends=('zig')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1bc3bb834860d9409eb8874b72c405bb15f2a6d7ca1dc6311746bbca5cae335f')
+sha256sums=('c27ec908163eafdc1fc3dd81a8fc5ee5ea8352ebe0686116283cf9c32f10eee9')
 
 _srcdir="${pkgname}-${pkgver}"
 

@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=sonora
-pkgver=0.52.0
+pkgver=0.53.0
 pkgrel=1
 pkgdesc='A native music streaming client, built with Rust and GPUI'
 arch=('x86_64')
@@ -20,7 +20,7 @@ replaces=('sonora-bin')
 makedepends=('rust' 'cmake')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8f055ea76dca86898da274455b8b2030277d599824e909e3da7fa31fb53575fc')
+sha256sums=('adf316b53835c7d92ede7d1849e7162277f8f56829e76396ace947ca26394616')
 
 _srcdir="${pkgname}-${pkgver}"
 

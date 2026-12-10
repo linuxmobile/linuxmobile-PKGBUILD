@@ -1,6 +1,6 @@
 pkgbase = agentty
 	pkgdesc = Fast native C++ coding agent harness for the terminal
-	pkgver = 0.9.73
+	pkgver = 0.9.74
 	pkgrel = 1
 	url = https://github.com/agentty-org/agentty
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = agentty
 	replaces = agentty-bin
 	replaces = agentty-git
 	options = !lto
-	source = agentty-0.9.73.tar.gz::https://github.com/agentty-org/agentty/releases/download/v0.9.73/agentty-0.9.73.tar.gz
+	source = agentty-0.9.74.tar.gz::https://github.com/agentty-org/agentty/releases/download/v0.9.74/agentty-0.9.74.tar.gz
 	source = simdjson-3.10.1.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v3.10.1.tar.gz
-	sha256sums = a9196a255861bf31e413aac1a1f7db230b5b34fec868ed50cfdfc738b2be6d58
+	sha256sums = 84637d63d63887c908a21df73214430b7cad82a8641c03ece4ef80809e71bf6d
 	sha256sums = 1e8f881cb2c0f626c56cd3665832f1e97b9d4ffc648ad9e1067c134862bba060
 
 pkgname = agentty
