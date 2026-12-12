@@ -1,6 +1,6 @@
 pkgbase = mandara-shell
 	pkgdesc = GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland
-	pkgver = 0.45.0.r1329.g0de27fc0d
+	pkgver = 0.45.0.r1344.g12dc0d0d7
 	pkgrel = 1
 	url = https://github.com/linuxmobile/mandara
 	arch = x86_64
