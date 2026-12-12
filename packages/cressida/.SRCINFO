@@ -1,6 +1,6 @@
 pkgbase = cressida
 	pkgdesc = Native Discord client written in C++ (Cressida)
-	pkgver = 0.5.0.r256.gf4807f7
+	pkgver = 0.5.0.r264.g4c74efa
 	pkgrel = 1
 	url = https://github.com/Ly-sec/Cressida
 	arch = x86_64

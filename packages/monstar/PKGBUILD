@@ -1,11 +1,14 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
-pkgname=monstar
-pkgver=1.4.1
+pkgname=monstar-git
+pkgver=1.5.0.r0.g593ba5c
 pkgrel=1
 pkgdesc='Linux-native Wayland terminal built on the Ghostty terminal core'
 arch=('x86_64')
 url='https://github.com/rockorager/monstar'
 license=('MIT')
+provides=('monstar')
+conflicts=('monstar')
+replaces=('monstar')
 depends=(
   'dbus'
   'fontconfig'
@@ -16,6 +19,7 @@ depends=(
   'wayland'
 )
 makedepends=(
+  'git'
   'ncurses'
   'vulkan-headers'
   'wayland-protocols>=1.49'
@@ -30,11 +34,32 @@ optdepends=(
   'xdg-utils: open links when a desktop portal is unavailable'
 )
 options=('!lto')
-# Upstream publishes a self-contained source archive with its Zig dependencies.
-source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}-source.tar.gz")
-sha256sums=('ce2feac87c14241b8373b82ba3c38610e6a8516cf857c4457fa612e5b1997724')
+# makepkg names the git clone after the source alias, which defaults to pkgname.
+source=("${pkgname}::git+${url}.git")
+sha256sums=('SKIP')
 
-_srcdir="${pkgname}-${pkgver}"
+_srcdir="${pkgname}"
+
+pkgver() {
+  # A checkout is only present once makepkg has extracted the source. Without
+  # this guard a failed cd leaves the shell in this PKGBUILD's own repository,
+  # and `git describe` would silently report *its* commits as the version.
+  cd "$_srcdir" || return 1
+  if [ ! -d .git ]; then
+    printf 'pkgver() needs the %s source checkout\n' "$_srcdir" >&2
+    return 1
+  fi
+  local described
+  if described=$(git describe --long --tags --abbrev=7 --match='v[0-9]*' HEAD 2>/dev/null); then
+    printf '%s\n' "$described" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  else
+    # No reachable release tag; fall back to the build.zig.zon version.
+    local version
+    version=$(sed -n 's/^[[:space:]]*\.version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' build.zig.zon | head -n1)
+    printf '%s.r%s.g%s\n' \
+      "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
+}
 
 prepare() {
   cd "$_srcdir"
