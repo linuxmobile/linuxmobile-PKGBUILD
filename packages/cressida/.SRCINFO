@@ -19,6 +19,7 @@ pkgbase = cressida
 	depends = freetype2
 	depends = glib2
 	depends = harfbuzz
+	depends = hunspell
 	depends = libglvnd
 	depends = libjxl
 	depends = libpipewire
