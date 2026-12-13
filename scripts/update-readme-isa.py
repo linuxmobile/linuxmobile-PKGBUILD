@@ -24,6 +24,8 @@ PAYLOADS = {
     "discord": "Upstream Phoenix payload (patched)",
     "frame": "Rust",
     "gitframe": "Zig",
+    "herdr-app": "Rust, Zig",
+    "herdr-tui": "Rust, Zig",
     "hibiki": "Rust",
     "isocast": "Rust",
     "kernwatch": "Rust",

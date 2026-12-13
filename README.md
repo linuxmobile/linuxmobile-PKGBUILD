@@ -53,6 +53,8 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | discord | Upstream Phoenix payload (patched) | Upstream binary; not guaranteed |
 | frame | Rust | Enforced by CI (ELF ISA note) |
 | gitframe | Zig | v3 target selected; GNU ISA note not asserted |
+| herdr-app | Rust, Zig | Enforced by CI (ELF ISA note) |
+| herdr-tui | Rust, Zig | Enforced by CI (ELF ISA note) |
 | hibiki | Rust | Enforced by CI (ELF ISA note) |
 | isocast | Rust | Enforced by CI (ELF ISA note) |
 | kernwatch | Rust | Enforced by CI (ELF ISA note) |
