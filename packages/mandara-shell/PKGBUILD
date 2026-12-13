@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=mandara-shell
-pkgver=0.45.0.r1349.g83ea2f6b2
+pkgver=0.45.0.r1354.g3f6619cd0
 pkgrel=1
 pkgdesc='GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland'
 arch=('x86_64')
