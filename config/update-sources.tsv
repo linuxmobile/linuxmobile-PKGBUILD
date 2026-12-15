@@ -14,6 +14,8 @@
 #   multiviewer  read the official MultiViewer download page
 #   widevine     read chromium-widevine-helper's RPM spec on master
 #   lui          read Codeberg main branch and build.zig.zon
+#   opencode-desktop  newest dev commit touching packages/desktop in
+#                anomalyco/opencode (the Rune desktop has no tags there)
 #
 # source:
 #   GitHub owner/repo for github and widevine, Codeberg owner/repo for lui.
@@ -53,13 +55,13 @@ netwatch	github	matthart1983/netwatch	v	-
 obs-pipewire-audio-capture	github	dimtpap/obs-pipewire-audio-capture	-	-
 omalive	github	kierangraham/omalive	v	-
 omatuner	github	rthoms334/omatuner	v	-
+opencode-desktop	opencode-desktop	anomalyco/opencode	-	-
 oxfmt	github	oxc-project/oxc	oxfmt_v	-
 ps_mem	github	pixelb/ps_mem	v	-
 rgrc	vcs	-	-	-
 resona	github	noble6/resona	v	-
 rhun	github	vshvedov/rhun	v	-
 rlottie	github	Samsung/rlottie	v	-
-rune	github	anomalyco/opencode-rune	v	prerelease
 sonora	github	sonorahq/sonora	v	-
 strata	github	lgse/strata	v	-
 syswatch	github	matthart1983/syswatch	v	-

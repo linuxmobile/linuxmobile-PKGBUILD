@@ -485,6 +485,56 @@ def latest_lui(entry: Entry) -> Latest:
     )
 
 
+def latest_opencode_desktop(entry: Entry, pkgbuild: Path) -> Latest:
+    # The Rune desktop lives in packages/desktop on anomalyco/opencode's dev
+    # branch and has no tags of its own there, so track the newest dev commit
+    # touching that directory instead of the branch HEAD (which moves for
+    # unrelated CLI changes). pkgver counts those commits; see the PKGBUILD.
+    text = pkgbuild.read_text()
+    current = get_var(text, "pkgver")
+    current_commit = get_var(text, "_commit")
+    if not current or not current_commit:
+        raise UpdateError("PKGBUILD needs pkgver and _commit")
+
+    srcdir = pkgbuild_variable(pkgbuild, "_srcdir") or entry.package
+    with tempfile.TemporaryDirectory(prefix=f"update-{entry.package}-") as temp:
+        destination = Path(temp) / srcdir
+        clone = [
+            "git",
+            "clone",
+            "--quiet",
+            "--filter=blob:none",
+            "--branch",
+            "dev",
+            github_url(entry.source),
+            str(destination),
+        ]
+        try:
+            run(clone, timeout=600, retries=1)
+        except subprocess.CalledProcessError:
+            # Some servers do not support partial clones.
+            shutil.rmtree(destination, ignore_errors=True)
+            clone = ["git", "clone", "--quiet", "--branch", "dev"]
+            clone += [github_url(entry.source), str(destination)]
+            run(clone, timeout=600, retries=1)
+
+        def git_out(*args: str) -> str:
+            return run(
+                ["git", "-C", str(destination), *args], timeout=120
+            ).stdout.strip()
+
+        commit = git_out("log", "-1", "--format=%H", "HEAD", "--", "packages/desktop")
+        if not commit:
+            raise UpdateError("no dev commit touches packages/desktop")
+        if commit == current_commit:
+            return Latest(version=current, note="packages/desktop HEAD unchanged")
+        count = git_out("rev-list", "--count", commit, "--", "packages/desktop")
+        return Latest(
+            version=f"0.0.0.r{count}.g{commit[:7]}",
+            vars={"_commit": commit},
+        )
+
+
 def latest_for(entry: Entry) -> Latest:
     pkgbuild = pkgbuild_path(entry.package)
     if entry.kind == "github":
@@ -505,6 +555,8 @@ def latest_for(entry: Entry) -> Latest:
         return latest_widevine(entry)
     if entry.kind == "lui":
         return latest_lui(entry)
+    if entry.kind == "opencode-desktop":
+        return latest_opencode_desktop(entry, pkgbuild)
     raise UpdateError(f"unknown update kind: {entry.kind}")
 
 

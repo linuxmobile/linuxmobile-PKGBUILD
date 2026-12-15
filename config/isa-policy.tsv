@@ -34,13 +34,13 @@ netwatch|required||Rust source build with x86-64-v3 target and linker flags.
 obs-pipewire-audio-capture|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 omalive|required||Rust source build with x86-64-v3 target and linker flags.
 omatuner|required||Rust source build with x86-64-v3 target and linker flags.
+opencode-desktop|required||Rust source build with pinned Zig for libghostty-vt, using x86-64-v3 target and linker flags.
 oxfmt|required||Rust source build with x86-64-v3 target and linker flags.
 ps_mem|any||Python script; arch=any.
 rgrc|required||Rust source build with x86-64-v3 target and linker flags.
 resona|required||C engine and Python app; engine built with x86-64-v3 compiler and linker flags.
 rhun|review||Hand-written assembly build; instruction-set usage is not audited or pinned here.
 rlottie|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
-rune|required||Rust source build with pinned Zig for libghostty-vt, using x86-64-v3 target and linker flags.
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 strata|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.

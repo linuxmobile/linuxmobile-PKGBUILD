@@ -71,13 +71,13 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
 | omalive | Rust | Enforced by CI (ELF ISA note) |
 | omatuner | Rust | Enforced by CI (ELF ISA note) |
+| opencode-desktop | Rust, Zig | Enforced by CI (ELF ISA note) |
 | oxfmt | Rust | Enforced by CI (ELF ISA note) |
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
 | resona | Python, C | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
 | rlottie | CMake/C++ | Enforced by CI (ELF ISA note) |
-| rune | Rust, Zig | Enforced by CI (ELF ISA note) |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
 | strata | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |
