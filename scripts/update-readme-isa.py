@@ -17,7 +17,6 @@ NOTE_END = "<!-- END GENERATED PACKAGE ISA NOTE -->"
 
 PAYLOADS = {
     "antigravity-cli": "Upstream binary archive",
-    "agentty": "CMake/C++",
     "blurcam": "CMake/C++",
     "chromium-widevine-helper": "Python / assets",
     "cressida": "Meson/C++",
@@ -52,6 +51,7 @@ PAYLOADS = {
     "sonora": "Rust",
     "strata": "Rust",
     "syswatch": "Rust",
+    "xibe": "CMake/C++",
     "ziggity": "Zig",
     "zmon": "Zig",
 }

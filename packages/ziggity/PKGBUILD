@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=ziggity
-pkgver=0.75.0
+pkgver=0.76.0
 pkgrel=1
 pkgdesc='Fast terminal UI for Git, written in Zig'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('git' 'glibc')
 makedepends=('zig')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f34e323daa13e00c56d409469163fa0908812debe5901901355cff6b41902408')
+sha256sums=('2341f62252165fe860d067ed3cc44f9a6bb8e01e20f18791a8526899cc3c3c4f')
 
 _srcdir="${pkgname}-${pkgver}"
 

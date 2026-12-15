@@ -30,7 +30,6 @@
 #
 # package	kind	source	tag-prefix	options
 antigravity-cli	antigravity	-	-	-
-agentty	github	agentty-org/agentty	v	-
 blurcam	github	r3dg0d/blurcam	v	-
 chromium-widevine-helper	widevine	GloriousEggroll/chromium-widevine-helper	-	-
 cressida	vcs	-	-	-
@@ -65,5 +64,6 @@ rlottie	github	Samsung/rlottie	v	-
 sonora	github	sonorahq/sonora	v	-
 strata	github	lgse/strata	v	-
 syswatch	github	matthart1983/syswatch	v	-
+xibe	github	xibe-ai/xibe	v	-
 ziggity	github	simoarpe/ziggity	v	-
 zmon	vcs	-	-	-

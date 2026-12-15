@@ -1,7 +1,7 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=discord
-pkgver=2.0.101497
-pkgrel=2
+pkgver=2.0.101686
+pkgrel=1
 # Pinned to DiscordPhoenixPatcher PR #41, which adds the grant bypass required by
 # Phoenix 2.0.101497; upstream HEAD still fails on that build with "No Phoenix host
 # function references". scripts/update re-pins this to upstream HEAD on the next
@@ -51,7 +51,7 @@ source=("discord-$pkgver.distro::https://development.dl2.discordapp.net/distro/p
         "$_patcher.tar.gz::https://github.com/Vendicated/DiscordPhoenixPatcher/archive/$_patcher_commit.tar.gz"
         "patch-phoenix.ts"
         "com.discord.libdiscord.desktop")
-sha256sums=('121dc68dd1ce3b1106cf640c0fa1a60000a1eda8c76a69e55b255a59454deec4'
+sha256sums=('253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c'
             '54da9ddd4ab5ccc1ff09a4d49f29807ee4a5287a91d74d092dedf151ef7841cf'
             'cd1d7b46447b1d6fe94e8f06a268135285cc82d858099f1197e4327dfe8d9cd2'
             '0a785d42f7fa3b99593647231ce3c5171c199c82eaf4c1e2576140dcdb5f2299')

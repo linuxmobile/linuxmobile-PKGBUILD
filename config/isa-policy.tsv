@@ -9,7 +9,6 @@
 # review: source is built locally, but this repository does not currently guarantee v3.
 
 antigravity-cli|upstream||Upstream binary archive; not rebuilt by this repository.
-agentty|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 blurcam|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 chromium-widevine-helper|any||Python helper and extension assets; arch=any.
 cressida|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
@@ -44,5 +43,6 @@ rlottie|required||CMake/C++ source build with x86-64-v3 compiler and linker flag
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 strata|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.
+xibe|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 ziggity|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 zmon|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.

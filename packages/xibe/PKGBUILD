@@ -1,11 +1,11 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
-pkgname=agentty
-pkgver=0.9.74
+pkgname=xibe
+pkgver=0.9.80
 pkgrel=1
 pkgdesc='Fast native C++ coding agent harness for the terminal'
 _simdjson_ver=3.10.1
 arch=('x86_64')
-url='https://github.com/agentty-org/agentty'
+url='https://github.com/xibe-ai/xibe'
 license=('MIT')
 depends=(
   'gcc-libs'
@@ -21,10 +21,10 @@ makedepends=(
 )
 optdepends=(
   'bubblewrap: default sandbox backend for bash and diagnostics tool calls'
-  'openssh: `agentty airgap` sessions'
+  'openssh: `xibe airgap` sessions'
 )
-conflicts=('agetty' 'agentty-bin' 'agentty-git')
-replaces=('agetty' 'agentty-bin' 'agentty-git')
+conflicts=('agetty' 'agentty' 'agentty-bin' 'agentty-git' 'xibe-bin' 'xibe-git')
+replaces=('agetty' 'agentty' 'agentty-bin' 'agentty-git' 'xibe-bin' 'xibe-git')
 options=('!lto')
 # The GitHub release source archive carries every pinned submodule, including
 # maya's nested jaal checkout. GitHub's automatic tag archive is much smaller
@@ -33,7 +33,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
   "simdjson-${_simdjson_ver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v${_simdjson_ver}.tar.gz"
 )
-sha256sums=('84637d63d63887c908a21df73214430b7cad82a8641c03ece4ef80809e71bf6d'
+sha256sums=('dae34b20214fd7b15f3a3c11624677e6964f0e27942b09ea980be9bbfb358778'
             '1e8f881cb2c0f626c56cd3665832f1e97b9d4ffc648ad9e1067c134862bba060')
 
 _srcdir="${pkgname}-${pkgver}"
@@ -82,17 +82,17 @@ build() {
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
     -DBUILD_SHARED_LIBS=OFF \
     -DFETCHCONTENT_SOURCE_DIR_SIMDJSON="${srcdir}/${_simdjson_srcdir}" \
-    -DAGENTTY_STANDALONE=OFF \
-    -DAGENTTY_USE_MIMALLOC=OFF \
-    -DAGENTTY_AUTO_INIT_SUBMODULES=OFF \
-    -DAGENTTY_AUTO_PULL_SUBMODULES=OFF \
-    -DAGENTTY_AUTO_PULL_MAYA=OFF \
-    -DAGENTTY_BUILD_TESTS=OFF \
+    -DXIBE_STANDALONE=OFF \
+    -DXIBE_USE_MIMALLOC=OFF \
+    -DXIBE_AUTO_INIT_SUBMODULES=OFF \
+    -DXIBE_AUTO_PULL_SUBMODULES=OFF \
+    -DXIBE_AUTO_PULL_MAYA=OFF \
+    -DXIBE_BUILD_TESTS=OFF \
     -DMAYA_HEAVY_OPT=OFF \
     -DMAYA_NATIVE_TUNING=OFF \
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 
-  cmake --build build --target agentty
+  cmake --build build --target "$pkgname"
 }
 
 check() {
@@ -100,13 +100,13 @@ check() {
 
   # Upstream's full suite is opt-in and pulls doctest; a release smoke test
   # keeps this package reproducible without extra unreleased dependencies.
-  ./build/agentty --version
+  "./build/${pkgname}" --version
 }
 
 package() {
   cd "$_srcdir"
 
-  install -Dm755 build/agentty "$pkgdir/usr/bin/agentty"
+  install -Dm755 "build/${pkgname}" "$pkgdir/usr/bin/${pkgname}"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

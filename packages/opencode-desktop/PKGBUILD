@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=opencode-desktop
-pkgver=0.0.0.r5153.ge94dbbe
+pkgver=0.0.0.r5158.ge2d0f93
 pkgrel=1
 pkgdesc='Native OpenCode desktop client built on Rune (dev channel source build)'
 arch=('x86_64')
@@ -39,7 +39,7 @@ options=('!lto')
 # packages/desktop instead of a release tarball. scripts/update
 # (kind=opencode-desktop) refreshes _commit and pkgver together: the pkgver
 # count component is `git rev-list --count <commit> -- packages/desktop`.
-_commit=e94dbbeb9ba4f9a83e621b29b784e6940dd4566e
+_commit=e2d0f93a181a2bb066779611000860821a4f0d1d
 _srcdir="opencode-${_commit}"
 _desktopdir="${_srcdir}/packages/desktop"
 # Crate-stamp version derived from pkgver (0.0.0.r5153.ge94dbbe ->
@@ -55,7 +55,7 @@ source=(
   "${_srcdir}.tar.gz::https://github.com/anomalyco/opencode/archive/${_commit}.tar.gz"
   "https://ziglang.org/download/${_zig_version}/${_zig_archive}"
 )
-sha256sums=('7c26932d8ddf641a1d8d2298298519da8afb60b20b8a9b056814beb3f48273dc'
+sha256sums=('4b8451d87c04ab6d209fda598a3e2551b95a8461c3acac2edc5ea89cc2a92972'
             '1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026')
 
 prepare() {
@@ -81,7 +81,12 @@ build() {
   export OPENCODE_RUNE_BUILD_CHANNEL=dev
   export OPENCODE_RUNE_COMMIT="$_commit"
   export CARGO_TARGET_DIR="${srcdir}/target"
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+  # Upstream's link-order-linux.sh wrapper auto-detects ld.lld, which rejects
+  # makepkg's -Wl,-z,x86-64-v3 (config/makepkg.conf) as an unknown -z value
+  # and drops the GNU ISA note from the exe. An explicit -fuse-ld=bfd
+  # suppresses the auto-detection; the wrapper then links through cc/GNU ld
+  # untouched (without startup symbol ordering).
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname -C link-arg=-fuse-ld=bfd"
   # Upstream dev builds use release-quick: release-quick disables the fat LTO of
   # the plain release profile, which needs about 10 GB for a single rustc.
   cargo build --frozen --profile release-quick --package opencode-desktop
