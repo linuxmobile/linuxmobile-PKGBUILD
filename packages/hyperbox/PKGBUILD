@@ -1,0 +1,70 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=hyperbox
+pkgver=0.1.68
+pkgrel=1
+pkgdesc='Hyper fast email client for the modern human, written in Rust'
+arch=('x86_64')
+url='https://github.com/daedlock/hyperbox'
+license=('GPL-3.0-or-later')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'hicolor-icon-theme'
+  'icu'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-multimedia'
+  'qt6-svg'
+  'qt6-wayland'
+  'qt6-webengine'
+)
+makedepends=(
+  'cargo'
+  'clang'
+  'pkgconf'
+  'qt6-shadertools'
+)
+optdepends=(
+  'gnome-keyring: keeps account secrets (or another Secret Service, such as KeePassXC or kwallet)'
+  'xdg-desktop-portal: start at login and background permission'
+)
+conflicts=('hyperbox-bin')
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('162bd16f909ab80778cceb947fcbe929f9500bc1bf3e196ba729960c291d73c1')
+
+_srcdir="${pkgname}-${pkgver}"
+
+prepare() {
+  cd "$_srcdir"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+build() {
+  cd "$_srcdir"
+  export RUSTUP_TOOLCHAIN=stable
+  # The version comes from the tag, not from Cargo.toml (its version is a placeholder).
+  export CARGO_TARGET_DIR=target HYPERBOX_VERSION="$pkgver"
+  # Upstream's .cargo/config.toml asks for sccache; the wrapper is optional here.
+  export CARGO_BUILD_RUSTC_WRAPPER=
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+  # No updater: pacman updates this package (upstream ADR 0017).
+  cargo build --frozen --release -p hyperbox --bin hyperbox --no-default-features
+}
+
+package() {
+  cd "$_srcdir"
+  local data=crates/desktop/data
+
+  install -Dm755 target/release/hyperbox "$pkgdir/usr/bin/hyperbox"
+  install -Dm644 "$data/email.hyperbox.Hyperbox.desktop" \
+    "$pkgdir/usr/share/applications/email.hyperbox.Hyperbox.desktop"
+  install -Dm644 "$data/email.hyperbox.Hyperbox.service" \
+    "$pkgdir/usr/share/dbus-1/services/email.hyperbox.Hyperbox.service"
+  install -Dm644 "$data/email.hyperbox.Hyperbox.metainfo.xml" \
+    "$pkgdir/usr/share/metainfo/email.hyperbox.Hyperbox.metainfo.xml"
+  install -d "$pkgdir/usr/share/icons"
+  cp -r "$data/icons/hicolor" "$pkgdir/usr/share/icons/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

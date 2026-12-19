@@ -12,13 +12,10 @@
 #   edge         read the Microsoft Edge beta package directory
 #   ladybird     read Ladybird's rolling alpha release manifest
 #   multiviewer  read the official MultiViewer download page
-#   widevine     read chromium-widevine-helper's RPM spec on master
 #   lui          read Codeberg main branch and build.zig.zon
-#   opencode-desktop  newest dev commit touching packages/desktop in
-#                anomalyco/opencode (the Rune desktop has no tags there)
 #
 # source:
-#   GitHub owner/repo for github and widevine, Codeberg owner/repo for lui.
+#   GitHub owner/repo for github, Codeberg owner/repo for lui.
 #   Use "-" when the updater knows the location itself.
 #
 # tag-prefix:
@@ -27,26 +24,23 @@
 # options (comma separated):
 #   prerelease       consider pre-release tags (rc, beta, preview, ...)
 #   transform=dots   replace dashes in the upstream version with dots
+#   match=<regex>    consider only tags whose version (after tag-prefix) matches
 #
 # package	kind	source	tag-prefix	options
 antigravity-cli	antigravity	-	-	-
 blurcam	github	r3dg0d/blurcam	v	-
-chromium-widevine-helper	widevine	GloriousEggroll/chromium-widevine-helper	-	-
-cressida	vcs	-	-	-
 discord	discord	-	-	-
+dux-icons	github	duxlabs-dev/dux-icons	v	-
 frame	github	66HEX/frame	-	-
-gitframe	github	hiroaqii/gitframe	v	-
-herdr-app	github	herdrdev/herdr-app	v	-
-herdr-tui	github	herdrdev/herdr	v	-
 hibiki	github	linuxmobile/hibiki	v	-
+hyperbox	github	daedlock/hyperbox	v	-
 isocast	vcs	-	-	-
 kernwatch	github	matthart1983/kernwatch	v	-
+kopuz	github	Kopuz-org/kopuz	v	match=^1\.
 ladybird	ladybird	-	-	-
 lui	lui	lukeflo/lui	-	-
-luciole	vcs	-	-	-
 mandara-shell	vcs	-	-	-
 microsoft-edge-beta	edge	-	-	-
-monocode	vcs	-	-	-
 monstar	github	rockorager/monstar	v	-
 multiviewer	multiviewer	-	-	-
 nest	github	yunscryy/nest	v	-
@@ -54,16 +48,13 @@ netwatch	github	matthart1983/netwatch	v	-
 obs-pipewire-audio-capture	github	dimtpap/obs-pipewire-audio-capture	-	-
 omalive	github	kierangraham/omalive	v	-
 omatuner	github	rthoms334/omatuner	v	-
-opencode-desktop	opencode-desktop	anomalyco/opencode	-	-
 oxfmt	github	oxc-project/oxc	oxfmt_v	-
 ps_mem	github	pixelb/ps_mem	v	-
 rgrc	vcs	-	-	-
 resona	github	noble6/resona	v	-
 rhun	github	vshvedov/rhun	v	-
-rlottie	github	Samsung/rlottie	v	-
 sonora	github	sonorahq/sonora	v	-
 strata	github	lgse/strata	v	-
 syswatch	github	matthart1983/syswatch	v	-
 xibe	github	xibe-ai/xibe	v	-
-ziggity	github	simoarpe/ziggity	v	-
 zmon	vcs	-	-	-

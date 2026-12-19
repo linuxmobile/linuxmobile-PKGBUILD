@@ -52,7 +52,7 @@ find_local_provider() {
 # Build and install dependencies that are provided by packages in this repo but
 # have not been published/installed yet. This keeps a full rebuild working even
 # when a package depends on another package built in the same run (for example
-# cressida -> rlottie).
+# a desktop app that depends on a library packaged here).
 install_local_dependencies() {
   local dir="$1" dep name depdir info
   info="$(srcinfo "$dir")" || return 0

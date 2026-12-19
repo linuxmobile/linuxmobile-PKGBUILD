@@ -1,0 +1,67 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=kopuz
+pkgver=1.3.0
+pkgrel=1
+pkgdesc='A modern music player, with the kopuzd daemon it runs on'
+arch=('x86_64')
+url='https://kopuz.moe'
+license=('EUPL-1.2')
+depends=(
+  'alsa-lib'
+  'ca-certificates'
+  'fontconfig'
+  'freetype2'
+  'gcc-libs'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'openssl'
+  'vulkan-icd-loader'
+  'wayland'
+)
+makedepends=(
+  'cargo'
+  'clang'
+  'cmake'
+  'pkgconf'
+  'rust-wasm'
+)
+optdepends=('ffmpeg: converting YouTube downloads to MP3, FLAC or WAV')
+provides=('kopuzd')
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v${pkgver}/kopuz-${pkgver}-src.tar.gz")
+sha256sums=('1013121bd79e83b67b8ace79150c396ba3e9393f56bcf2ea7e86b8ca948108bf')
+
+_srcdir="${pkgname}-${pkgver}"
+
+prepare() {
+  cd "$_srcdir"
+  # The GPUI frontend (apps/kopuz) builds against this tree's crates and version.
+  bash scripts/pin-frontend.sh apps/kopuz
+  cargo fetch --locked
+  cargo fetch --locked --manifest-path apps/kopuz/Cargo.toml
+}
+
+build() {
+  cd "$_srcdir"
+  export SQLX_OFFLINE=true
+  export KOPUZ_FLAVOR=stable
+  export CARGO_TARGET_DIR="$PWD/target"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+  cargo build --frozen --release -p kopuz-kopuzd -p kopuz-ctl
+  cargo build --frozen --release --manifest-path apps/kopuz/Cargo.toml -p kopuz
+}
+
+package() {
+  cd "$_srcdir"
+  install -Dm755 -t "$pkgdir/usr/bin" target/release/{kopuz,kopuzd,kopuzctl}
+  install -Dm644 data/moe.kopuz.kopuz.desktop \
+    "$pkgdir/usr/share/applications/moe.kopuz.kopuz.desktop"
+  install -Dm644 data/moe.kopuz.kopuz.metainfo.xml \
+    "$pkgdir/usr/share/metainfo/moe.kopuz.kopuz.metainfo.xml"
+  install -Dm644 apps/kopuz/assets/logo.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/moe.kopuz.kopuz.svg"
+  install -Dm644 packaging/systemd/kopuzd.service \
+    "$pkgdir/usr/lib/systemd/user/kopuzd.service"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

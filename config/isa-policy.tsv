@@ -10,22 +10,18 @@
 
 antigravity-cli|upstream||Upstream binary archive; not rebuilt by this repository.
 blurcam|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
-chromium-widevine-helper|any||Python helper and extension assets; arch=any.
-cressida|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
 discord|upstream||Upstream Phoenix client payload, patched in place; not rebuilt by this repository.
+dux-icons|target||Go build explicitly sets GOAMD64=v3; linker-note validation is not asserted.
 frame|required||Rust source build with x86-64-v3 target and linker flags.
-gitframe|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
-herdr-app|required||Rust source build with x86-64-v3 target and linker flags.
-herdr-tui|required||Rust source build with x86-64-v3 target and linker flags.
 hibiki|required||Rust source build with x86-64-v3 target and linker flags.
+hyperbox|required||Rust and Qt/C++ source build with x86-64-v3 target and linker flags.
 isocast|required||Rust source build with x86-64-v3 target; LTO is disabled by its recipe.
 kernwatch|required||Rust source build with x86-64-v3 target and linker flags.
+kopuz|required||Rust source build with x86-64-v3 target and linker flags.
 ladybird|upstream||Upstream Ubuntu binary repackaged for pacman; not rebuilt by this repository.
 lui|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
-luciole|required||Meson/C++ source build with x86-64-v3 compiler and linker flags.
 mandara-shell|required||Rust source build with x86-64-v3 target and linker flags.
 microsoft-edge-beta|upstream||Upstream Debian binary; not rebuilt by this repository.
-monocode|required||Rust source build with x86-64-v3 target and linker flags.
 monstar|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 multiviewer|upstream||Upstream Electron binary archive; not rebuilt by this repository.
 nest|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
@@ -33,16 +29,13 @@ netwatch|required||Rust source build with x86-64-v3 target and linker flags.
 obs-pipewire-audio-capture|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 omalive|required||Rust source build with x86-64-v3 target and linker flags.
 omatuner|required||Rust source build with x86-64-v3 target and linker flags.
-opencode-desktop|required||Rust source build with pinned Zig for libghostty-vt, using x86-64-v3 target and linker flags.
 oxfmt|required||Rust source build with x86-64-v3 target and linker flags.
 ps_mem|any||Python script; arch=any.
 rgrc|required||Rust source build with x86-64-v3 target and linker flags.
 resona|required||C engine and Python app; engine built with x86-64-v3 compiler and linker flags.
 rhun|review||Hand-written assembly build; instruction-set usage is not audited or pinned here.
-rlottie|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 strata|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.
 xibe|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
-ziggity|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
 zmon|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.

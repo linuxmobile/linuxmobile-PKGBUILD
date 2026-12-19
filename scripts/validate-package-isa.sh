@@ -34,8 +34,9 @@ case "$policy" in
     exit 0
     ;;
   target)
-    if ! grep -Fq -- '-Dcpu=x86_64_v3' "$pkgdir/PKGBUILD"; then
-      printf 'error: %s is marked target, but its PKGBUILD does not pin Zig to x86_64_v3\n' "$pkg" >&2
+    if ! grep -Fq -- '-Dcpu=x86_64_v3' "$pkgdir/PKGBUILD" &&
+       ! grep -Eq 'GOAMD64=v3([^0-9]|$)' "$pkgdir/PKGBUILD"; then
+      printf 'error: %s is marked target, but its PKGBUILD does not pin the compiler target to x86-64-v3 (Zig -Dcpu=x86_64_v3 or Go GOAMD64=v3)\n' "$pkg" >&2
       exit 1
     fi
     ;;
@@ -69,7 +70,7 @@ while IFS= read -r -d '' file; do
 
   if [[ "$policy" == target ]]; then
     ((checked_count += 1))
-    printf '  TARGET    %s (x86-64 ELF; PKGBUILD pins Zig to x86_64_v3)\n' "$relpath"
+    printf '  TARGET    %s (x86-64 ELF; PKGBUILD pins the compiler target to x86-64-v3)\n' "$relpath"
     continue
   fi
 
@@ -108,7 +109,7 @@ if ((failed != 0)); then
 fi
 
 if [[ "$policy" == target ]]; then
-  printf 'ISA validation passed for %s: Zig target is explicitly pinned; GNU ISA note was not asserted.\n' "$pkg"
+  printf 'ISA validation passed for %s: compiler target is explicitly pinned; GNU ISA note was not asserted.\n' "$pkg"
 else
   printf 'ISA validation passed for %s: %s of %s ELF file(s) declare x86-64-v3.\n' \
     "$pkg" "$checked_count" "$elf_count"

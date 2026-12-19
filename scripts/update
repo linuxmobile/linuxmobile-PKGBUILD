@@ -3,7 +3,7 @@
 
 Usage:
     ./scripts/update all
-    ./scripts/update cressida,isocast
+    ./scripts/update isocast,kopuz
     ./scripts/update --dry-run all
 
 Per-package upstream information lives in config/update-sources.tsv.  The
@@ -243,6 +243,10 @@ def latest_github(entry: Entry) -> Latest:
     tags = git_remote_tags(entry.source)
     candidates: list[tuple[tuple[tuple[int, object], ...], str, str]] = []
     allow_pre = entry.has("prerelease")
+    match = next(
+        (option.split("=", 1)[1] for option in entry.options if option.startswith("match=")),
+        None,
+    )
     for tag in tags:
         if entry.prefix and not tag.startswith(entry.prefix):
             continue
@@ -250,6 +254,8 @@ def latest_github(entry: Entry) -> Latest:
         if not version:
             continue
         if not allow_pre and PRE_RELEASE_RE.search(version):
+            continue
+        if match and not re.search(match, version):
             continue
         candidates.append((version_key(version), version, tag))
     if not candidates:
@@ -442,26 +448,6 @@ def latest_multiviewer(entry: Entry) -> Latest:
     )
 
 
-def latest_widevine(entry: Entry) -> Latest:
-    pkgbuild = pkgbuild_path(entry.package)
-    current = get_var(pkgbuild.read_text(), "pkgver")
-    if not current:
-        raise UpdateError("PKGBUILD has no pkgver")
-    head = git_remote_head(entry.source)
-    spec_url = (
-        f"https://raw.githubusercontent.com/{entry.source}/master/"
-        "Packaging/rpm/chromium-widevine-helper.spec"
-    )
-    spec = http_get(spec_url)
-    match = re.search(r"^%global helper_version\s+([0-9.]+)\s*$", spec, re.MULTILINE)
-    if not match:
-        raise UpdateError("helper_version not found in upstream spec")
-    version = match.group(1)
-    if not is_newer(version, current):
-        return Latest(version=current)
-    return Latest(version=version, vars={"_commit": head})
-
-
 def latest_lui(entry: Entry) -> Latest:
     repo = entry.source
     branches = json.loads(
@@ -551,21 +537,14 @@ def latest_for(entry: Entry) -> Latest:
         return latest_ladybird(entry)
     if entry.kind == "multiviewer":
         return latest_multiviewer(entry)
-    if entry.kind == "widevine":
-        return latest_widevine(entry)
     if entry.kind == "lui":
         return latest_lui(entry)
-    if entry.kind == "opencode-desktop":
-        return latest_opencode_desktop(entry, pkgbuild)
     raise UpdateError(f"unknown update kind: {entry.kind}")
 
 
 def apply_auxiliary(entry: Entry, latest: Latest, text: str) -> tuple[str, bool]:
+    del entry
     changed = False
-
-    # monocode uses native-v<version> tags where dashes become dots in pkgver.
-    if entry.package == "monocode" and latest.raw_version:
-        latest.vars.setdefault("_nativever", latest.raw_version)
 
     for name, value in latest.vars.items():
         current = get_var(text, name)

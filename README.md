@@ -47,22 +47,18 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | -------------------------- | --------------- | ---------------- |
 | antigravity-cli | Upstream binary archive | Upstream binary; not guaranteed |
 | blurcam | CMake/C++ | Enforced by CI (ELF ISA note) |
-| chromium-widevine-helper | Python / assets | n/a (`any`) |
-| cressida | Meson/C++ | Enforced by CI (ELF ISA note) |
 | discord | Upstream Phoenix payload (patched) | Upstream binary; not guaranteed |
+| dux-icons | Go | v3 target selected; GNU ISA note not asserted |
 | frame | Rust | Enforced by CI (ELF ISA note) |
-| gitframe | Zig | v3 target selected; GNU ISA note not asserted |
-| herdr-app | Rust, Zig | Enforced by CI (ELF ISA note) |
-| herdr-tui | Rust, Zig | Enforced by CI (ELF ISA note) |
 | hibiki | Rust | Enforced by CI (ELF ISA note) |
+| hyperbox | Rust, Qt/C++ | Enforced by CI (ELF ISA note) |
 | isocast | Rust | Enforced by CI (ELF ISA note) |
 | kernwatch | Rust | Enforced by CI (ELF ISA note) |
+| kopuz | Rust | Enforced by CI (ELF ISA note) |
 | ladybird | Upstream Debian package | Upstream binary; not guaranteed |
 | lui | Zig | v3 target selected; GNU ISA note not asserted |
-| luciole | Meson/C++ | Enforced by CI (ELF ISA note) |
 | mandara-shell | Rust | Enforced by CI (ELF ISA note) |
 | microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
-| monocode | Rust | Enforced by CI (ELF ISA note) |
 | monstar | Zig | v3 target selected; GNU ISA note not asserted |
 | multiviewer | Upstream Electron archive | Upstream binary; not guaranteed |
 | nest | CMake/C++ | Enforced by CI (ELF ISA note) |
@@ -70,18 +66,15 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
 | omalive | Rust | Enforced by CI (ELF ISA note) |
 | omatuner | Rust | Enforced by CI (ELF ISA note) |
-| opencode-desktop | Rust, Zig | Enforced by CI (ELF ISA note) |
 | oxfmt | Rust | Enforced by CI (ELF ISA note) |
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
 | resona | Python, C | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
-| rlottie | CMake/C++ | Enforced by CI (ELF ISA note) |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
 | strata | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |
 | xibe | CMake/C++ | Enforced by CI (ELF ISA note) |
-| ziggity | Zig | v3 target selected; GNU ISA note not asserted |
 | zmon | Zig | v3 target selected; GNU ISA note not asserted |
 <!-- END GENERATED PACKAGE ISA STATUS -->
 
@@ -89,7 +82,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 The ISA status table is generated from `config/isa-policy.tsv` during repository publication. `required` packages are checked for the GNU `x86 ISA needed` property.
 <!-- END GENERATED PACKAGE ISA NOTE -->
 
-C/C++ builds receive `-march=x86-64-v3` and the linker requirement `-Wl,-z,x86-64-v3`. Rust builds receive `-C target-cpu=x86-64-v3` and the equivalent linker argument. `lui` and `zmon` pin Zig's CPU target directly in their PKGBUILDs. Which packages CI checks, and which are exempt, is recorded in `config/isa-policy.tsv`.
+C/C++ builds receive `-march=x86-64-v3` and the linker requirement `-Wl,-z,x86-64-v3`. Rust builds receive `-C target-cpu=x86-64-v3` and the equivalent linker argument. `lui` and `zmon` pin Zig's CPU target directly in their PKGBUILDs, and `dux-icons` sets `GOAMD64=v3`. Which packages CI checks, and which are exempt, is recorded in `config/isa-policy.tsv`.
 
 ## Local build
 
@@ -105,7 +98,7 @@ The script uses `config/makepkg.conf` and targets x86-64-v3. After building, run
 
 ```bash
 ./scripts/update all
-./scripts/update cressida,isocast
+./scripts/update isocast,oxfmt
 ./scripts/update --dry-run all
 ```
 
@@ -118,8 +111,8 @@ Every push to `main` builds only the packages changed under `packages/` by that 
 To trigger a build manually for specific packages:
 
 ```bash
-gh workflow run build.yml -f package=cressida
-gh workflow run build.yml -f package=cressida,oxfmt
+gh workflow run build.yml -f package=isocast
+gh workflow run build.yml -f package=isocast,oxfmt
 ```
 
 To trigger a full rebuild of every package:
