@@ -74,7 +74,9 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | sonora | Rust | Enforced by CI (ELF ISA note) |
 | strata | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |
+| twitch-hls-client | Rust | Enforced by CI (ELF ISA note) |
 | xibe | CMake/C++ | Enforced by CI (ELF ISA note) |
+| zapfast | Rust | Enforced by CI (ELF ISA note) |
 | zmon | Zig | v3 target selected; GNU ISA note not asserted |
 <!-- END GENERATED PACKAGE ISA STATUS -->
 

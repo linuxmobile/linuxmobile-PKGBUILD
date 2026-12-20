@@ -45,7 +45,9 @@ PAYLOADS = {
     "sonora": "Rust",
     "strata": "Rust",
     "syswatch": "Rust",
+    "twitch-hls-client": "Rust",
     "xibe": "CMake/C++",
+    "zapfast": "Rust",
     "zmon": "Zig",
 }
 

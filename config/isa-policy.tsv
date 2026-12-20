@@ -37,5 +37,7 @@ rhun|review||Hand-written assembly build; instruction-set usage is not audited o
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 strata|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.
+twitch-hls-client|required||Rust source build with x86-64-v3 target and linker flags.
 xibe|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
+zapfast|required||Rust source build with x86-64-v3 target and linker flags; LTO is disabled by its recipe.
 zmon|target||Zig build explicitly sets -Dcpu=x86_64_v3; linker-note validation is not asserted.
