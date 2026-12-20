@@ -48,7 +48,9 @@ build() {
   export CARGO_TARGET_DIR=target HYPERBOX_VERSION="$pkgver"
   # Upstream's .cargo/config.toml asks for sccache; the wrapper is optional here.
   export CARGO_BUILD_RUSTC_WRAPPER=
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+  # Arch's rustc defaults to lld, which rejects -z x86-64-v3 and drops the GNU
+  # ISA property; force GNU ld so the x86-64-v3 note is recorded.
+  export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-fuse-ld=bfd --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
   # No updater: pacman updates this package (upstream ADR 0017).
   cargo build --frozen --release -p hyperbox --bin hyperbox --no-default-features
 }
