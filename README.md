@@ -48,6 +48,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | antigravity-cli | Upstream binary archive | Upstream binary; not guaranteed |
 | blurcam | CMake/C++ | Enforced by CI (ELF ISA note) |
 | discord | Upstream Phoenix payload (patched) | Upstream binary; not guaranteed |
+| dux-files | Go, Qt/C++ | v3 target selected; GNU ISA note not asserted |
 | dux-icons | Go | v3 target selected; GNU ISA note not asserted |
 | frame | Rust | Enforced by CI (ELF ISA note) |
 | hibiki | Rust | Enforced by CI (ELF ISA note) |
@@ -71,6 +72,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
 | resona | Python, C | Enforced by CI (ELF ISA note) |
+| rfn | Rust | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
 | strata | Rust | Enforced by CI (ELF ISA note) |
