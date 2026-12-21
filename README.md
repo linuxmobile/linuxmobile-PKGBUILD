@@ -66,6 +66,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
 | omalive | Rust | Enforced by CI (ELF ISA note) |
 | omatuner | Rust | Enforced by CI (ELF ISA note) |
+| opal | Zig / C++ | v3 target selected; GNU ISA note not asserted |
 | oxfmt | Rust | Enforced by CI (ELF ISA note) |
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |

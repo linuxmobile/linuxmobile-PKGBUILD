@@ -1,0 +1,36 @@
+pkgbase = opal
+	pkgdesc = Native media player, streaming client, torrent player and local AI assistant
+	pkgver = 0.9.6
+	pkgrel = 1
+	url = https://github.com/OpalPlayer/OpalPlayer
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = boost
+	makedepends = gcc
+	makedepends = libwebp
+	makedepends = pkgconf
+	makedepends = zig>=0.17.1
+	depends = curl
+	depends = desktop-file-utils
+	depends = ffmpeg
+	depends = hicolor-icon-theme
+	depends = libtorrent-rasterbar
+	depends = libwebp
+	depends = mpv
+	depends = sdl2
+	depends = sqlite
+	optdepends = onnxruntime: OCR bubble detection
+	optdepends = python: voice helper scripts
+	optdepends = streamlink: live stream resolution
+	optdepends = yt-dlp: YouTube playback and downloads
+	provides = opal-media-player
+	provides = opal-media-player-bin
+	conflicts = opal-media-player
+	conflicts = opal-media-player-bin
+	replaces = opal-media-player-bin
+	source = opal-0.9.6.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v0.9.6.tar.gz
+	source = link-system-webp.patch
+	sha256sums = 86c62fa2a1a2aa22a93c4803c60050c8cfdfd8452d1102fddbe824f2beb3a795
+	sha256sums = 82452005627264ce669d5732995730bec568e282eecb9a096f67ec75499991b0
+
+pkgname = opal
