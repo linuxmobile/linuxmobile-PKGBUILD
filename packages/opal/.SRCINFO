@@ -1,6 +1,6 @@
 pkgbase = opal
 	pkgdesc = Native media player, streaming client, torrent player and local AI assistant
-	pkgver = 0.9.6
+	pkgver = 0.9.10
 	pkgrel = 1
 	url = https://github.com/OpalPlayer/OpalPlayer
 	arch = x86_64
@@ -28,9 +28,7 @@ pkgbase = opal
 	conflicts = opal-media-player
 	conflicts = opal-media-player-bin
 	replaces = opal-media-player-bin
-	source = opal-0.9.6.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v0.9.6.tar.gz
-	source = link-system-webp.patch
-	sha256sums = 86c62fa2a1a2aa22a93c4803c60050c8cfdfd8452d1102fddbe824f2beb3a795
-	sha256sums = 82452005627264ce669d5732995730bec568e282eecb9a096f67ec75499991b0
+	source = opal-0.9.10.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v0.9.10.tar.gz
+	sha256sums = 974a94b93abf1e484c9435ca53d51e401628778436b4757619500c26f0e2fea1
 
 pkgname = opal
