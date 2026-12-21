@@ -1,12 +1,12 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=discord
-pkgver=2.0.101686
+pkgver=2.0.102043
 pkgrel=1
 # Pinned to DiscordPhoenixPatcher PR #41, which adds the grant bypass required by
 # Phoenix 2.0.101497; upstream HEAD still fails on that build with "No Phoenix host
 # function references". scripts/update re-pins this to upstream HEAD on the next
 # Discord update, so re-check the pin until the PR merges.
-_patcher_commit=7c23b6f9089541c945c53e6f17e3625af518eba9
+_patcher_commit=3f3e5e4f73781f2b603329fd8400b7642d146d67
 _patcher=DiscordPhoenixPatcher-$_patcher_commit
 pkgdesc="All-in-one voice and text chat for communities (Phoenix client, account gate patched out)"
 arch=('x86_64')
@@ -51,8 +51,8 @@ source=("discord-$pkgver.distro::https://development.dl2.discordapp.net/distro/p
         "$_patcher.tar.gz::https://github.com/Vendicated/DiscordPhoenixPatcher/archive/$_patcher_commit.tar.gz"
         "patch-phoenix.ts"
         "com.discord.libdiscord.desktop")
-sha256sums=('253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c'
-            '54da9ddd4ab5ccc1ff09a4d49f29807ee4a5287a91d74d092dedf151ef7841cf'
+sha256sums=('7d77c3b393f61941f92a42d99645b19c43b705d450776570ec7ce0a825de6364'
+            '2aae2759ccbf1bd566936cedecfcb517d86fac50591a6d0ba55578ecf8843ae2'
             'cd1d7b46447b1d6fe94e8f06a268135285cc82d858099f1197e4327dfe8d9cd2'
             '0a785d42f7fa3b99593647231ce3c5171c199c82eaf4c1e2576140dcdb5f2299')
 

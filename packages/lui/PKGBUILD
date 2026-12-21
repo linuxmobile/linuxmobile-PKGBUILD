@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=lui
-pkgver=0.16.2
+pkgver=0.17.1
 pkgrel=1
 pkgdesc='TUI file manager written in Zig'
 arch=('x86_64')
@@ -8,9 +8,9 @@ url='https://codeberg.org/lukeflo/lui'
 license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('zig')
-_commit=e40fdb7748be4ca0aee6fad0d88678b6e3291e00
+_commit=cf1b755dcc8aca05c79dc3c6258d3572fe289c7c
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://codeberg.org/lukeflo/lui/archive/${_commit}.tar.gz")
-sha256sums=('191f25145372a7e1492b8975d44696a9142a3b570ee4574c6120a8afe74ed90f')
+sha256sums=('8d72105f338a9277ab8e460bb31de48869b9dc142a17a383b96a901a7ef2b40b')
 
 _srcdir='lui'
 

@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=zapfast
-pkgver=0.21.3
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='Fast native WhatsApp client built with Rust and egui'
 arch=('x86_64')
@@ -31,7 +31,7 @@ conflicts=('zapfast-bin' 'zapfast-git')
 replaces=('fastsapp')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/crmne/zapfast/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('20f0a2cb1d05f910f0a3f5b8db15dfe65c8d50cb7d208fd7bb4cbf0fa8029d71')
+sha256sums=('d10257cf130d963c86095383bb97ead30290a4ca0df59b15e38e93d9d2dd75e9')
 
 _srcdir="${pkgname}-${pkgver}"
 

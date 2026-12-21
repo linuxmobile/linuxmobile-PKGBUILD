@@ -1,6 +1,6 @@
 pkgbase = xibe
 	pkgdesc = Fast native C++ coding agent harness for the terminal
-	pkgver = 0.9.81
+	pkgver = 0.9.83
 	pkgrel = 1
 	url = https://github.com/xibe-ai/xibe
 	arch = x86_64
@@ -28,9 +28,9 @@ pkgbase = xibe
 	replaces = xibe-bin
 	replaces = xibe-git
 	options = !lto
-	source = xibe-0.9.81.tar.gz::https://github.com/xibe-ai/xibe/releases/download/v0.9.81/xibe-0.9.81.tar.gz
+	source = xibe-0.9.83.tar.gz::https://github.com/xibe-ai/xibe/releases/download/v0.9.83/xibe-0.9.83.tar.gz
 	source = simdjson-3.10.1.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v3.10.1.tar.gz
-	sha256sums = 53d02306e391dd5153535fc6f6bbabbfd2ea879aa2d8f7b93182afa5956876ed
+	sha256sums = 862636f1a27ee9d70da1dc3c336b5c85d78028913d8b72290cc78cc85e4968c4
 	sha256sums = 1e8f881cb2c0f626c56cd3665832f1e97b9d4ffc648ad9e1067c134862bba060
 
 pkgname = xibe
