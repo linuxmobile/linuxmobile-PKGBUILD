@@ -246,6 +246,32 @@ jobs:
               fi
             done
           done
+          # Partial rebuilds also resurrect packages removed from packages/:
+          # their archives linger in the release and repo-add would put them
+          # back in the db every time. Drop fetched archives with no matching
+          # package directory; the publish step then stops re-uploading them,
+          # so the stale assets age out through the grace-period deletion.
+          shopt -s nullglob
+          current_packages=()
+          for pkgbuild in packages/*/PKGBUILD; do
+            current_packages+=("$(basename "$(dirname "$pkgbuild")")")
+          done
+          if ((${#current_packages[@]} > 0)); then
+            for published in repo/*.pkg.tar.zst; do
+              name="$(pkgname_of "$(basename "$published")")"
+              keep=false
+              for current in "${current_packages[@]}"; do
+                if [ "$name" = "$current" ]; then
+                  keep=true
+                  break
+                fi
+              done
+              if [ "$keep" = false ]; then
+                echo "Dropping removed package from db: $name"
+                rm -f "$published"
+              fi
+            done
+          fi
           docker run --rm -v "$PWD/repo:/repo" archlinux:latest bash -c '
             cd /repo
             repo-add linuxmobile.db.tar.zst *.pkg.tar.zst
