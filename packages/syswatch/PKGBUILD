@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=syswatch
-pkgver=0.14.7
+pkgver=0.14.8
 pkgrel=1
 pkgdesc='Read-only system diagnostics TUI covering CPU, memory, disks, processes, GPU, power and network'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs' 'libpcap')
 makedepends=('cargo' 'pkgconf')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('92d55a6f50d5ac1ceca8c4b0a1b70962b50f25e193ccdef2a20e67aa11c17415')
+sha256sums=('44e168ef4eb5d11ea550ae7957fbade1068cbf2a978939ddd0f28f03847f8415')
 
 _srcdir="${pkgname}-${pkgver}"
 

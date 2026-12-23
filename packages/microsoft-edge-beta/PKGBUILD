@@ -1,7 +1,7 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=microsoft-edge-beta
 _pkgshortname=msedge-beta
-pkgver=160.0.4443.27
+pkgver=160.0.4443.35
 pkgrel=1
 pkgdesc="A browser that combines a minimal design with sophisticated technology to make the web faster, safer, and easier"
 arch=('x86_64')
@@ -25,7 +25,7 @@ _channel=beta
 source=("https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-beta/${pkgname}_${pkgver}-1_amd64.deb"
         "microsoft-edge-beta.sh"
         "Microsoft Standard Application License Terms - Standalone (free) Use Terms.pdf")
-sha256sums=('b3dad3627d2c4752aadc3f6d9bb8d2c74530eab782480c4f6c3974aa96ce4e3c'
+sha256sums=('a179cb7c62911c58abef0585ccd74218cfe7e56aaa71915a78b501d425144331'
             'a0f7870fad06211c7d3e0aca859411ddbc60374a1b348978c905cb8a8560a461'
             'edf2ed596eb068f168287fc76aa713ad5e0afb59f0a0a47a4f29c0c124ade15e')
 
