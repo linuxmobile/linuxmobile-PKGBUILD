@@ -23,12 +23,19 @@ depends=(alsa-lib
          vulkan-driver
          libglvnd
          wayland
-         libxkbcommon)
+         libx11
+         libxcursor
+         libxrandr
+         libxi
+         libxkbcommon
+         libxkbcommon-x11)
 makedepends=(cargo
              clang
              cmake
              git
-             nasm)
+             nasm
+             ninja)
+optdepends=('xdg-desktop-portal: interactive screen selection')
 provides=('isocast-git')
 conflicts=('isocast-git')
 replaces=('isocast-git')
@@ -71,16 +78,20 @@ build() {
   export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${srcdir}=/usr/src"
   export CFLAGS="${CFLAGS} -fno-lto -ffile-prefix-map=${srcdir}=/usr/src"
   export CXXFLAGS="${CXXFLAGS:-} -ffile-prefix-map=${srcdir}=/usr/src"
+  . scripts/native-app-target.sh
   cargo build --frozen --release \
+    -p isocast-media \
     -p isocast-cli \
     -p isocast-daemon \
-    -p isocast-ui \
+    -p "$app_target" \
     -p isocast-browser
 }
 
 package() {
   cd "$_srcdir"
-  install -Dm755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"{,d,-ui,-browser}
+  . scripts/native-app-target.sh
+  install -Dm755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"{,d,-browser,-media,-vst2}
+  install -Dm755 "target/release/$app_target" "$pkgdir/usr/bin/isocast-ui"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE-{APACHE,MIT}
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/" THIRD_PARTY_NOTICES \
     packaging/linux/CISCO_H264_LICENSE.txt
