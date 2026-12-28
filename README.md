@@ -51,6 +51,8 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | dux-files | Go, Qt/C++ | v3 target selected; GNU ISA note not asserted |
 | dux-icons | Go | v3 target selected; GNU ISA note not asserted |
 | frame | Rust | Enforced by CI (ELF ISA note) |
+| herdr-app | Rust, Zig | Enforced by CI (ELF ISA note) |
+| herdr-tui | Rust, Zig | Enforced by CI (ELF ISA note) |
 | hibiki | Rust | Enforced by CI (ELF ISA note) |
 | hyperbox | Rust, Qt/C++ | Enforced by CI (ELF ISA note) |
 | isocast | Rust | Enforced by CI (ELF ISA note) |

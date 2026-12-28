@@ -14,6 +14,8 @@ discord|upstream||Upstream Phoenix client payload, patched in place; not rebuilt
 dux-files|target||Go build explicitly sets GOAMD64=v3 and embeds dux-qt-runtime built with x86-64-v3 flags; GNU ISA note is not asserted for the Go binary.
 dux-icons|target||Go build explicitly sets GOAMD64=v3; linker-note validation is not asserted.
 frame|required||Rust source build with x86-64-v3 target and linker flags.
+herdr-app|required||Rust source build with x86-64-v3 target and linker flags.
+herdr-tui|required||Rust source build with x86-64-v3 target and linker flags.
 hibiki|required||Rust source build with x86-64-v3 target and linker flags.
 hyperbox|required||Rust and Qt/C++ source build with x86-64-v3 target and linker flags.
 isocast|required||Rust source build with x86-64-v3 target; LTO is disabled by its recipe.

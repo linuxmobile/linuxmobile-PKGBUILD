@@ -22,6 +22,8 @@ PAYLOADS = {
     "dux-files": "Go, Qt/C++",
     "dux-icons": "Go",
     "frame": "Rust",
+    "herdr-app": "Rust, Zig",
+    "herdr-tui": "Rust, Zig",
     "hibiki": "Rust",
     "hyperbox": "Rust, Qt/C++",
     "isocast": "Rust",
