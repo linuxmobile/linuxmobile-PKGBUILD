@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nuvio-rs
+Comment=Browse and play media
+Exec=nuvio-rs %f
+Icon=io.github.haaihond.NuvioRs
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;
+StartupWMClass=io.github.haaihond.NuvioRs

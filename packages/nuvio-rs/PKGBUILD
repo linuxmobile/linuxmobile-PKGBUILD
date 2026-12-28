@@ -1,0 +1,72 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=nuvio-rs
+pkgver=0.1.0_beta.1
+pkgrel=1
+pkgdesc='Native desktop client for Nuvio, built with Rust, GPUI and libmpv'
+arch=('x86_64')
+url='https://github.com/haaihond/NuvioDesktop-rs'
+license=('GPL-3.0-only')
+depends=(
+  'alsa-lib'
+  'dbus'
+  'fontconfig'
+  'gcc-libs'
+  'glib2'
+  'glibc'
+  'hicolor-icon-theme'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'mpv'
+  'systemd-libs'
+  'vulkan-icd-loader'
+  'wayland'
+)
+makedepends=(
+  'cargo'
+  'clang'
+  'cmake'
+  'freetype2'
+  'pkgconf'
+)
+optdepends=(
+  'org.freedesktop.secrets: encrypt saved provider credentials'
+  'vulkan-driver: Vulkan rendering driver'
+  'xdg-desktop-portal: file picker and desktop integration'
+)
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz"
+        "io.github.haaihond.NuvioRs.desktop")
+sha256sums=('290ea56ccafb712d2d9afaf5c2fda105426f105a41f1fb077fb9b1363911a388'
+            'c2f7fc87ad8aeda1b95ba23fa350d458d32b8d65028de40c7ff0b71fe5202c6f')
+
+_srcdir="NuvioDesktop-rs-${pkgver//_/-}"
+
+prepare() {
+  cd "$_srcdir/apps/desktop-gpui"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+build() {
+  cd "$_srcdir/apps/desktop-gpui"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="$srcdir/target"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+  cargo build --frozen --release --bin nuvio-gpui
+}
+
+package() {
+  cd "$_srcdir"
+
+  install -Dm755 "$srcdir/target/release/nuvio-gpui" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 apps/desktop-gpui/assets/icons/icon.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.haaihond.NuvioRs.png"
+  install -Dm644 "$srcdir/io.github.haaihond.NuvioRs.desktop" \
+    "$pkgdir/usr/share/applications/io.github.haaihond.NuvioRs.desktop"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 docs/third-party.md "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.md"
+  install -Dm644 licenses/audio_sync_NOTICE.md \
+    "$pkgdir/usr/share/licenses/$pkgname/audio-sync-NOTICE.md"
+}

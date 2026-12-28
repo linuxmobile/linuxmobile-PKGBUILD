@@ -12,10 +12,9 @@
 #   edge         read the Microsoft Edge beta package directory
 #   ladybird     read Ladybird's rolling alpha release manifest
 #   multiviewer  read the official MultiViewer download page
-#   lui          read Codeberg main branch and build.zig.zon
 #
 # source:
-#   GitHub owner/repo for github, Codeberg owner/repo for lui.
+#   GitHub owner/repo for github.
 #   Use "-" when the updater knows the location itself.
 #
 # tag-prefix:
@@ -39,24 +38,22 @@ isocast	vcs	-	-	-
 kernwatch	github	matthart1983/kernwatch	v	-
 kopuz	github	Kopuz-org/kopuz	v	match=^1\.
 ladybird	ladybird	-	-	-
-lui	lui	lukeflo/lui	-	-
 mandara-shell	vcs	-	-	-
 microsoft-edge-beta	edge	-	-	-
 monstar	github	rockorager/monstar	v	-
 multiviewer	multiviewer	-	-	-
-nest	github	yunscryy/nest	v	-
 netwatch	github	matthart1983/netwatch	v	-
+nuvio-rs	github	haaihond/NuvioDesktop-rs	v	prerelease
 obs-pipewire-audio-capture	github	dimtpap/obs-pipewire-audio-capture	-	-
 omalive	github	kierangraham/omalive	v	-
 omatuner	github	rthoms334/omatuner	v	-
 oxfmt	github	oxc-project/oxc	oxfmt_v	-
 ps_mem	github	pixelb/ps_mem	v	-
 rgrc	vcs	-	-	-
-resona	github	noble6/resona	v	-
 rfn	github	Aashman16wi/rfn	v	-
 rhun	github	vshvedov/rhun	v	-
 sonora	github	sonorahq/sonora	v	-
-strata	github	lgse/strata	v	-
+sung-next	github	yappologistic/Sung	v	-
 syswatch	github	matthart1983/syswatch	v	-
 twitch-hls-client	github	2bc4/twitch-hls-client	-	-
 xibe	github	xibe-ai/xibe	v	-

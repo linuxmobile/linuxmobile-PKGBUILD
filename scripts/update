@@ -448,29 +448,6 @@ def latest_multiviewer(entry: Entry) -> Latest:
     )
 
 
-def latest_lui(entry: Entry) -> Latest:
-    repo = entry.source
-    branches = json.loads(
-        http_get(f"https://codeberg.org/api/v1/repos/{repo}/branches")
-    )
-    branch = next((item for item in branches if item.get("name") == "main"), None)
-    if not branch:
-        raise UpdateError("Codeberg repository has no main branch")
-    commit = branch["commit"]["id"]
-
-    zon = http_get(
-        f"https://codeberg.org/{repo}/raw/commit/{commit}/build.zig.zon"
-    )
-    match = re.search(r'\.version\s*=\s*"([^"]+)"', zon)
-    if not match:
-        raise UpdateError("version not found in build.zig.zon")
-    version = match.group(1)
-    return Latest(
-        version=version,
-        vars={"_commit": commit},
-    )
-
-
 def latest_opencode_desktop(entry: Entry, pkgbuild: Path) -> Latest:
     # The Rune desktop lives in packages/desktop on anomalyco/opencode's dev
     # branch and has no tags of its own there, so track the newest dev commit
@@ -537,8 +514,6 @@ def latest_for(entry: Entry) -> Latest:
         return latest_ladybird(entry)
     if entry.kind == "multiviewer":
         return latest_multiviewer(entry)
-    if entry.kind == "lui":
-        return latest_lui(entry)
     raise UpdateError(f"unknown update kind: {entry.kind}")
 
 

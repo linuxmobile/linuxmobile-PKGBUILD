@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=kernwatch
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Linux kernel observability in your terminal'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs' 'libpcap' 'traceroute')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9596b3b28b8764e4320d0d8e5ec0528cb82733e8f1587c949d82ae1bcb47c1b3')
+sha256sums=('231e5dd9f6dcb0deaa6d3973443012ef3e70f1d68281e19e918c2e1f068e410b')
 
 _srcdir="${pkgname}-${pkgver}"
 

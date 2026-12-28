@@ -57,24 +57,22 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | kernwatch | Rust | Enforced by CI (ELF ISA note) |
 | kopuz | Rust | Enforced by CI (ELF ISA note) |
 | ladybird | Upstream Debian package | Upstream binary; not guaranteed |
-| lui | Zig | v3 target selected; GNU ISA note not asserted |
 | mandara-shell | Rust | Enforced by CI (ELF ISA note) |
 | microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
 | monstar | Zig | v3 target selected; GNU ISA note not asserted |
 | multiviewer | Upstream Electron archive | Upstream binary; not guaranteed |
-| nest | CMake/C++ | Enforced by CI (ELF ISA note) |
 | netwatch | Rust | Enforced by CI (ELF ISA note) |
+| nuvio-rs | Rust | Enforced by CI (ELF ISA note) |
 | obs-pipewire-audio-capture | CMake/C++ | Enforced by CI (ELF ISA note) |
 | omalive | Rust | Enforced by CI (ELF ISA note) |
 | omatuner | Rust | Enforced by CI (ELF ISA note) |
 | oxfmt | Rust | Enforced by CI (ELF ISA note) |
 | ps_mem | Python | n/a (`any`) |
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
-| resona | Python, C | Enforced by CI (ELF ISA note) |
 | rfn | Rust | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
-| strata | Rust | Enforced by CI (ELF ISA note) |
+| sung-next | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |
 | twitch-hls-client | Rust | Enforced by CI (ELF ISA note) |
 | xibe | CMake/C++ | Enforced by CI (ELF ISA note) |
@@ -86,7 +84,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 The ISA status table is generated from `config/isa-policy.tsv` during repository publication. `required` packages are checked for the GNU `x86 ISA needed` property.
 <!-- END GENERATED PACKAGE ISA NOTE -->
 
-C/C++ builds receive `-march=x86-64-v3` and the linker requirement `-Wl,-z,x86-64-v3`. Rust builds receive `-C target-cpu=x86-64-v3` and the equivalent linker argument. `lui` and `zmon` pin Zig's CPU target directly in their PKGBUILDs, and `dux-icons` sets `GOAMD64=v3`. Which packages CI checks, and which are exempt, is recorded in `config/isa-policy.tsv`.
+C/C++ builds receive `-march=x86-64-v3` and the linker requirement `-Wl,-z,x86-64-v3`. Rust builds receive `-C target-cpu=x86-64-v3` and the equivalent linker argument. `zmon` pins Zig's CPU target directly in its PKGBUILD, and `dux-icons` sets `GOAMD64=v3`. Which packages CI checks, and which are exempt, is recorded in `config/isa-policy.tsv`.
 
 ## Local build
 

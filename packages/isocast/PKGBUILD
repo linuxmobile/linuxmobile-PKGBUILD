@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=isocast
-pkgver=0.0.16.r4.g7ba99bb
+pkgver=0.0.17.r1.g7b0ca43
 pkgrel=1
 url='https://github.com/anomalyco/isocast'
 pkgdesc='Screen and camera recorder that records every source as its own file'
