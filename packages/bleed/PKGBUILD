@@ -1,0 +1,135 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=bleed
+pkgver=0.1.0_alpha.11
+pkgrel=1
+pkgdesc='Design tool with layout, photo editing and live shaders on one canvas'
+arch=('x86_64')
+url='https://github.com/anomalyco/bleed'
+license=('MIT')
+depends=(
+  'cairo'
+  'fontconfig'
+  'freetype2'
+  'gcc-libs'
+  'glib2'
+  'glibc'
+  'harfbuzz'
+  'hicolor-icon-theme'
+  'libstdc++'
+  'libx11'
+  'libxcb'
+  'libxkbcommon'
+  'pango'
+  'wayland'
+)
+makedepends=(
+  'clang'
+  'git'
+  'lld'
+  'pkgconf'
+  'python3'
+)
+optdepends=(
+  'xdg-desktop-portal: open files through the desktop portal'
+)
+conflicts=('bleed-bin')
+options=('!lto' '!debug')
+# Pinned by upstream's desktop build script (Blood 0.0.25 + Dawn).
+_blood_version=0.0.25
+_blood_commit=427981f4d5a53da52eaa1f70b75170bd23c2de46
+_dawn_tag=v20261208.191541
+_dawn_rev=7e347c06066e20a4a670bb428a65c675ea0bcf5f
+_dawn_archive="Dawn-${_dawn_rev}-ubuntu-latest-Release.tar.gz"
+_tag="v${pkgver//_/-}"
+source=(
+  "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
+  "blood-${_blood_version}-linux-x86_64.tar.gz::https://github.com/anomalyco/blood/releases/download/v${_blood_version}/blood-${_blood_version}-linux-x86_64.tar.gz"
+  "blood::git+https://github.com/anomalyco/blood.git#commit=${_blood_commit}"
+  "${_dawn_archive}::https://github.com/google/dawn/releases/download/${_dawn_tag}/${_dawn_archive}"
+  # The web runtime (WASM, JS, CSS, fonts and samples) is architecture-independent
+  # data; the native ELF binaries are compiled from the tagged source below.
+  "${pkgname}-web-${pkgver}.tar.gz::${url}/releases/download/${_tag}/Bleed-linux-x86_64.tar.gz"
+)
+sha256sums=(
+  'bf41a5201d1fa7f8e9507f61e71a42ca495e39dbabe9b1cf6e8f7614d9f4d06d'
+  '0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84'
+  'SKIP'
+  '474cba0ceda436542886c0c253f4a0d0ddb5342a9d015b841314697302a79821'
+  '3dbb50b2eb351071d831e66907b83de9f7761ae65bd1c35bc34cba5fdf40ac44'
+)
+
+_srcdir="${pkgname}-${_tag#v}"
+
+prepare() {
+  cd "$_srcdir"
+
+  # Stage the pinned Blood compiler beside its std-store.
+  mkdir -p "$srcdir/blood-toolchain" "$srcdir/deps-cache"
+  bsdtar -xf "$srcdir/blood-${_blood_version}-linux-x86_64.tar.gz" \
+    -C "$srcdir/blood-toolchain"
+
+  # Let upstream's helper verify and stage the pinned Dawn archive offline.
+  cp "$srcdir/$_dawn_archive" "$srcdir/deps-cache/$_dawn_archive"
+  ./scripts/fetch-desktop-deps.sh \
+    --platform linux-x86_64 \
+    --cache-dir "$srcdir/deps-cache" \
+    --dest "$_srcdir/apps/desktop/bleed/third_party/dawn"
+
+  # Upstream hardcodes Debian's glibconfig.h include path.
+  sed -i 's|/usr/lib/x86_64-linux-gnu/glib-2.0/include|/usr/lib/glib-2.0/include|' \
+    apps/desktop/bleed/package.blood
+}
+
+build() {
+  cd "$_srcdir"
+
+  export BLOOD_TOOLCHAIN=local
+  export BLOOD_BIN="$srcdir/blood-toolchain/blood"
+  export BLOOD_CC="$(command -v clang)"
+  # Blood's default Linux x86-64 target is x86-64-v3; pin it explicitly.
+  export BLOOD_CPU=x86-64-v3
+  export BLOOD_CACHE_DIR="$srcdir/blood-cache"
+  export BLOOD_PKG_CACHE="$srcdir/blood-pkgs"
+  export BLOOD_PKG_OFFICIAL_REPO="$srcdir/blood"
+  export BLOOD_PKG_ALLOW_LOCAL=1
+  export GIT_CEILING_DIRECTORIES="$srcdir"
+  export XDG_CACHE_HOME="$srcdir/cache"
+
+  ./scripts/build-desktop.sh \
+    --release \
+    --with-cli \
+    --skip-deps \
+    --blood-src "$srcdir/blood" \
+    --out "$srcdir/bleed-build"
+}
+
+package() {
+  cd "$_srcdir"
+  local web="$srcdir/Bleed.AppDir"
+
+  install -Dm755 "$srcdir/bleed-build/bleed-desktop" "$pkgdir/usr/bin/bleed-desktop"
+  install -Dm755 "$srcdir/bleed-build/bleed" "$pkgdir/usr/bin/bleed"
+
+  install -Dm644 apps/desktop/packaging/linux/bleed.desktop \
+    -t "$pkgdir/usr/share/applications/"
+  install -Dm644 apps/desktop/packaging/linux/bleed-mime.xml \
+    -t "$pkgdir/usr/share/mime/packages/"
+  install -Dm644 web/public/brand/icon-512.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/bleed.png"
+  install -Dm644 web/public/brand/app-icon.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/bleed.svg"
+
+  # find_assets_dir() and the CLI resolve these next to ../share/bleed from /usr/bin.
+  cp -r "$web/usr/share/bleed/public" "$pkgdir/usr/share/bleed/"
+  cp -r "$web/usr/share/bleed/dist" "$pkgdir/usr/share/bleed/"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 pkg/web/LICENSE.blood-web \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.blood-web"
+  install -Dm644 web/public/fonts/LICENSES.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSES.fonts"
+  install -Dm644 web/public/icons/LICENSES.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSES.icons"
+  install -Dm644 web/public/data/models/LICENSES.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSES.models"
+}

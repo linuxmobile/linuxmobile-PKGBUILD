@@ -17,10 +17,13 @@ NOTE_END = "<!-- END GENERATED PACKAGE ISA NOTE -->"
 
 PAYLOADS = {
     "antigravity-cli": "Upstream binary archive",
+    "bleed": "Blood, C/C++",
+    "bloodcast": "Blood, C/C++",
     "blurcam": "CMake/C++",
     "discord": "Upstream Phoenix payload (patched)",
     "dux-files": "Go, Qt/C++",
     "dux-icons": "Go",
+    "dux-music": "Go, Qt/C++",
     "frame": "Rust",
     "herdr-app": "Rust, Zig",
     "herdr-tui": "Rust, Zig",

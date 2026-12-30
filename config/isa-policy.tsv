@@ -9,10 +9,13 @@
 # review: source is built locally, but this repository does not currently guarantee v3.
 
 antigravity-cli|upstream||Upstream binary archive; not rebuilt by this repository.
+bleed|target||Blood desktop and CLI built from source with BLOOD_CPU=x86-64-v3; web assets are architecture-independent; GNU ISA note is not asserted.
+bloodcast|target||Blood app and speech helper built from source with BLOOD_CPU=x86-64-v3; bundled wgpu-native library is upstream prebuilt; GNU ISA note is not asserted.
 blurcam|required||CMake/C++ source build with x86-64-v3 compiler and linker flags.
 discord|upstream||Upstream Phoenix client payload, patched in place; not rebuilt by this repository.
 dux-files|target||Go build explicitly sets GOAMD64=v3 and embeds dux-qt-runtime built with x86-64-v3 flags; GNU ISA note is not asserted for the Go binary.
 dux-icons|target||Go build explicitly sets GOAMD64=v3; linker-note validation is not asserted.
+dux-music|target||Go build explicitly sets GOAMD64=v3 and embeds dux-qt-runtime built with x86-64-v3 flags; GNU ISA note is not asserted for the Go binary.
 frame|required||Rust source build with x86-64-v3 target and linker flags.
 herdr-app|required||Rust source build with x86-64-v3 target and linker flags.
 herdr-tui|required||Rust source build with x86-64-v3 target and linker flags.

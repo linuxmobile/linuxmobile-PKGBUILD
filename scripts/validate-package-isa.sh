@@ -35,8 +35,9 @@ case "$policy" in
     ;;
   target)
     if ! grep -Fq -- '-Dcpu=x86_64_v3' "$pkgdir/PKGBUILD" &&
-       ! grep -Eq 'GOAMD64=v3([^0-9]|$)' "$pkgdir/PKGBUILD"; then
-      printf 'error: %s is marked target, but its PKGBUILD does not pin the compiler target to x86-64-v3 (Zig -Dcpu=x86_64_v3 or Go GOAMD64=v3)\n' "$pkg" >&2
+       ! grep -Eq 'GOAMD64=v3([^0-9]|$)' "$pkgdir/PKGBUILD" &&
+       ! grep -Eq 'BLOOD_CPU=x86-64-v3([^0-9a-zA-Z_-]|$)' "$pkgdir/PKGBUILD"; then
+      printf 'error: %s is marked target, but its PKGBUILD does not pin the compiler target to x86-64-v3 (Zig -Dcpu=x86_64_v3, Go GOAMD64=v3 or Blood BLOOD_CPU=x86-64-v3)\n' "$pkg" >&2
       exit 1
     fi
     ;;

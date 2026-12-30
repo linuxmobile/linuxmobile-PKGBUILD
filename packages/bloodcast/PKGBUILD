@@ -1,0 +1,141 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=bloodcast
+pkgver=0.9.1_alpha
+pkgrel=1
+pkgdesc='Wayland screen recorder that follows your clicks with the camera'
+arch=('x86_64')
+url='https://bloodcast.alexeira.com'
+license=('MIT')
+depends=(
+  'cairo'
+  'fontconfig'
+  'freetype2'
+  'gdk-pixbuf2'
+  'glib2'
+  'glibc'
+  'gst-libav'
+  'gst-plugin-pipewire'
+  'gst-plugin-va'
+  'gst-plugins-base'
+  'gst-plugins-bad'
+  'gst-plugins-good'
+  'gst-plugins-ugly'
+  'gstreamer'
+  'harfbuzz'
+  'hicolor-icon-theme'
+  'libglvnd'
+  'libxcb'
+  'libxkbcommon'
+  'libsoup3'
+  'openssl'
+  'pango'
+  'pipewire'
+  'vulkan-driver'
+  'vulkan-icd-loader'
+  'wayland'
+  'xdg-desktop-portal'
+  'xdg-desktop-portal-impl'
+)
+makedepends=(
+  'clang'
+  'cmake'
+  'git'
+  'patchelf'
+  'pkgconf'
+)
+optdepends=(
+  'wl-clipboard: copy an exported video'
+)
+conflicts=('bloodcast-bin')
+options=('!lto' '!debug')
+# Pinned by upstream's Linux build (Blood 0.0.25, wgpu-native 29 and whisper.cpp).
+_blood_version=0.0.25
+_wgpu_version=v29.0.0.0
+_whisper_commit=c331e9ca30b539cb5104150cabd654b6d6cd011c
+_vad_commit=9ffd54a1e1ee413ddf265af9913beaf518d1639b
+_tag="v${pkgver//_/-}"
+source=(
+  "${pkgname}-${pkgver}.tar.gz::https://github.com/alexeira/bloodcast/archive/refs/tags/${_tag}.tar.gz"
+  "blood-${_blood_version}-linux-x86_64.tar.gz::https://github.com/anomalyco/blood/releases/download/v${_blood_version}/blood-${_blood_version}-linux-x86_64.tar.gz"
+  "wgpu-linux-x86_64-release.zip::https://github.com/gfx-rs/wgpu-native/releases/download/${_wgpu_version}/wgpu-linux-x86_64-release.zip"
+  "whisper.cpp-${_whisper_commit}.tar.gz::https://github.com/ggml-org/whisper.cpp/archive/${_whisper_commit}.tar.gz"
+  "ggml-silero-v6.2.0.bin::https://huggingface.co/ggml-org/whisper-vad/resolve/${_vad_commit}/ggml-silero-v6.2.0.bin"
+)
+sha256sums=(
+  '68ef79414fb0974a6fb8b773459dac1ad1c31feadd698498d16178e805a68289'
+  '0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84'
+  'cf614af80f23c6364a13f6569e7ae4ca7367ebf6062e3d3d6e80e205264636b4'
+  'eb9477674d4688b6ceb2681730b1ebb7967c14330e951a8dd30a925feaa11643'
+  '2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987'
+)
+
+_srcdir="${pkgname}-${_tag#v}"
+
+prepare() {
+  cd "$_srcdir"
+
+  mkdir -p "$srcdir/blood-toolchain"
+  bsdtar -xf "$srcdir/blood-${_blood_version}-linux-x86_64.tar.gz" \
+    -C "$srcdir/blood-toolchain"
+  mkdir -p "$srcdir/wgpu"
+  bsdtar -xf "$srcdir/wgpu-linux-x86_64-release.zip" -C "$srcdir/wgpu"
+
+  # Blood's ui package looks for wgpu-native headers and libraries in /usr/local.
+  # Feed it from $srcdir instead without touching the host filesystem.
+  cat > "$srcdir/clang" <<EOF
+#!/bin/sh
+exec /usr/bin/clang -I"$srcdir/wgpu/include" -L"$srcdir/wgpu/lib" "\$@"
+EOF
+  chmod 755 "$srcdir/clang"
+}
+
+build() {
+  cd "$_srcdir"
+
+  export BLOOD_TOOLCHAIN=local
+  export BLOOD_BIN="$srcdir/blood-toolchain/blood"
+  export BLOOD_CC="$srcdir/clang"
+  # Upstream's Linux build uses BLOOD_CPU=generic for old Ubuntu; pin v3 here.
+  export BLOOD_CPU=x86-64-v3
+  export BLOOD_CACHE_DIR="$srcdir/blood-cache"
+  export BLOOD_PKG_CACHE="$srcdir/blood-pkgs"
+  export XDG_CACHE_HOME="$srcdir/cache"
+
+  "$BLOOD_BIN" pkg fetch
+  "$BLOOD_BIN" build -o "$srcdir/bloodcast"
+  patchelf --set-rpath '$ORIGIN' "$srcdir/bloodcast"
+
+  # One AVX2/v3 speech helper; upstream's baseline copy is not needed.
+  cmake -S ears -B "$srcdir/ears-build" -DCMAKE_BUILD_TYPE=Release \
+    -DWHISPER_SOURCE="$srcdir/whisper.cpp-$_whisper_commit" \
+    -DSILERO="$srcdir/ggml-silero-v6.2.0.bin" \
+    -DCMAKE_C_FLAGS="$CFLAGS -ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname" \
+    -DCMAKE_CXX_FLAGS="$CXXFLAGS -ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname" \
+    -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS -static-libstdc++ -static-libgcc" \
+    -DGGML_SSE42=ON -DGGML_AVX=ON -DGGML_AVX2=ON \
+    -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON
+  cmake --build "$srcdir/ears-build" --target bloodcast-ears
+}
+
+package() {
+  cd "$_srcdir"
+  local appdir="$pkgdir/usr/lib/$pkgname"
+
+  install -Dm755 "$srcdir/bloodcast" "$appdir/bloodcast"
+  install -Dm755 "$srcdir/ears-build/bloodcast-ears" "$appdir/bloodcast-ears"
+  install -Dm755 "$srcdir/wgpu/lib/libwgpu_native.so" "$appdir/libwgpu_native.so"
+  ln -s "../lib/$pkgname/bloodcast" "$pkgdir/usr/bin/bloodcast"
+
+  # Distro builds do not self-update.
+  printf '{"version":"%s","build":0,"commit":"","feed":""}\n' "${pkgver//_/-}" \
+    > "$appdir/RELEASE.json"
+
+  cp -r assets/fonts assets/news assets/mark.png assets/icon.png "$appdir/"
+  install -Dm644 assets/linux/bloodcast.desktop \
+    -t "$pkgdir/usr/share/applications/"
+  install -Dm644 assets/icon.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/bloodcast.png"
+  install -Dm644 assets/linux/70-bloodcast.rules \
+    -t "$pkgdir/usr/lib/udev/rules.d/"
+  install -Dm644 LICENSE NOTICE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

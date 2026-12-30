@@ -27,10 +27,13 @@
 #
 # package	kind	source	tag-prefix	options
 antigravity-cli	antigravity	-	-	-
+bleed	github	anomalyco/bleed	v	prerelease
+bloodcast	github	alexeira/bloodcast	v	prerelease
 blurcam	github	r3dg0d/blurcam	v	-
 discord	discord	-	-	-
 dux-files	github	duxlabs-dev/dux-files	v	-
 dux-icons	github	duxlabs-dev/dux-icons	v	-
+dux-music	github	Conava/dux-music	v	-
 frame	github	66HEX/frame	-	-
 herdr-app	github	herdrdev/herdr-app	v	-
 herdr-tui	github	herdrdev/herdr	v	-
