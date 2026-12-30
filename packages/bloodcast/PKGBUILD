@@ -87,19 +87,27 @@ prepare() {
 exec /usr/bin/clang -I"$srcdir/wgpu/include" -L"$srcdir/wgpu/lib" "\$@"
 EOF
   chmod 755 "$srcdir/clang"
+
+  # Blood requires its caches outside any git checkout; $srcdir is inside one in CI.
+  local cache_root
+  cache_root="$(mktemp -d /tmp/bloodcast-blood.XXXXXX)"
+  mkdir -p "$cache_root/cache" "$cache_root/pkgs" "$cache_root/xdg"
+  printf '%s\n' "$cache_root" > "$srcdir/.blood-cache-dir"
 }
 
 build() {
   cd "$_srcdir"
+  local cache_root
+  cache_root="$(cat "$srcdir/.blood-cache-dir")"
 
   export BLOOD_TOOLCHAIN=local
   export BLOOD_BIN="$srcdir/blood-toolchain/blood"
   export BLOOD_CC="$srcdir/clang"
   # Upstream's Linux build uses BLOOD_CPU=generic for old Ubuntu; pin v3 here.
   export BLOOD_CPU=x86-64-v3
-  export BLOOD_CACHE_DIR="$srcdir/blood-cache"
-  export BLOOD_PKG_CACHE="$srcdir/blood-pkgs"
-  export XDG_CACHE_HOME="$srcdir/cache"
+  export BLOOD_CACHE_DIR="$cache_root/cache"
+  export BLOOD_PKG_CACHE="$cache_root/pkgs"
+  export XDG_CACHE_HOME="$cache_root/xdg"
 
   "$BLOOD_BIN" pkg fetch
   "$BLOOD_BIN" build -o "$srcdir/bloodcast"

@@ -44,7 +44,7 @@ _tag="v${pkgver//_/-}"
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
   "blood-${_blood_version}-linux-x86_64.tar.gz::https://github.com/anomalyco/blood/releases/download/v${_blood_version}/blood-${_blood_version}-linux-x86_64.tar.gz"
-  "blood::git+https://github.com/anomalyco/blood.git#commit=${_blood_commit}"
+  "blood-src::git+https://github.com/anomalyco/blood.git#commit=${_blood_commit}"
   "${_dawn_archive}::https://github.com/google/dawn/releases/download/${_dawn_tag}/${_dawn_archive}"
   # The web runtime (WASM, JS, CSS, fonts and samples) is architecture-independent
   # data; the native ELF binaries are compiled from the tagged source below.
@@ -78,28 +78,36 @@ prepare() {
   # Upstream hardcodes Debian's glibconfig.h include path.
   sed -i 's|/usr/lib/x86_64-linux-gnu/glib-2.0/include|/usr/lib/glib-2.0/include|' \
     apps/desktop/bleed/package.blood
+
+  # Blood requires its caches outside any git checkout; $srcdir is inside one in CI.
+  local cache_root
+  cache_root="$(mktemp -d /tmp/bleed-blood.XXXXXX)"
+  mkdir -p "$cache_root/cache" "$cache_root/pkgs" "$cache_root/xdg"
+  printf '%s\n' "$cache_root" > "$srcdir/.blood-cache-dir"
 }
 
 build() {
   cd "$_srcdir"
+  local cache_root
+  cache_root="$(cat "$srcdir/.blood-cache-dir")"
 
   export BLOOD_TOOLCHAIN=local
   export BLOOD_BIN="$srcdir/blood-toolchain/blood"
   export BLOOD_CC="$(command -v clang)"
   # Blood's default Linux x86-64 target is x86-64-v3; pin it explicitly.
   export BLOOD_CPU=x86-64-v3
-  export BLOOD_CACHE_DIR="$srcdir/blood-cache"
-  export BLOOD_PKG_CACHE="$srcdir/blood-pkgs"
-  export BLOOD_PKG_OFFICIAL_REPO="$srcdir/blood"
+  export BLOOD_CACHE_DIR="$cache_root/cache"
+  export BLOOD_PKG_CACHE="$cache_root/pkgs"
+  export BLOOD_PKG_OFFICIAL_REPO="$srcdir/blood-src"
   export BLOOD_PKG_ALLOW_LOCAL=1
   export GIT_CEILING_DIRECTORIES="$srcdir"
-  export XDG_CACHE_HOME="$srcdir/cache"
+  export XDG_CACHE_HOME="$cache_root/xdg"
 
   ./scripts/build-desktop.sh \
     --release \
     --with-cli \
     --skip-deps \
-    --blood-src "$srcdir/blood" \
+    --blood-src "$srcdir/blood-src" \
     --out "$srcdir/bleed-build"
 }
 
