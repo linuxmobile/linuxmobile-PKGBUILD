@@ -35,7 +35,7 @@ PAYLOADS = {
     "monstar": "Zig",
     "multiviewer": "Upstream Electron archive",
     "netwatch": "Rust",
-    "nuvio-rs": "Rust",
+    "nuvio-rs": "Rust, upstream C++",
     "obs-pipewire-audio-capture": "CMake/C++",
     "omalive": "Rust",
     "omatuner": "Rust",

@@ -1,7 +1,7 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=nuvio-rs
 pkgver=0.1.0_beta.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Native desktop client for Nuvio, built with Rust, GPUI and libmpv'
 arch=('x86_64')
 url='https://github.com/haaihond/NuvioDesktop-rs'
@@ -34,11 +34,18 @@ optdepends=(
   'vulkan-driver: Vulkan rendering driver'
   'xdg-desktop-portal: file picker and desktop integration'
 )
-options=('!lto')
+# P2P/torrent streaming loads a prebuilt C/C++ engine (v0.1.9, API v3) via
+# libloading. The pin comes from tools/nuvio-engine-pin.json in the source tree;
+# update it when upstream bumps the engine API version.
+_engine_commit=7ecfd69ec14f379553d882564f7d67fc85024a0a
+_engine_path=composeApp/src/desktopMain/native/linux/engine/libnuvio_engine.so
+options=('!lto' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz"
-        "io.github.haaihond.NuvioRs.desktop")
+        "io.github.haaihond.NuvioRs.desktop"
+        "${pkgname}-libnuvio_engine.so::https://raw.githubusercontent.com/NuvioMedia/NuvioDesktop/${_engine_commit}/${_engine_path}")
 sha256sums=('19d395858eea3a227416956a3d49b8ddf8abc97acca747ba73b149085ad43fc1'
-            'c2f7fc87ad8aeda1b95ba23fa350d458d32b8d65028de40c7ff0b71fe5202c6f')
+            'c2f7fc87ad8aeda1b95ba23fa350d458d32b8d65028de40c7ff0b71fe5202c6f'
+            '5aafc4cd8bbe862444a175b77d0cc4ef2bd99583069034d35870cfa6ccf8dedf')
 
 _srcdir="NuvioDesktop-rs-${pkgver//_/-}"
 
@@ -59,7 +66,14 @@ build() {
 package() {
   cd "$_srcdir"
 
-  install -Dm755 "$srcdir/target/release/nuvio-gpui" "$pkgdir/usr/bin/$pkgname"
+  # Upstream resolves the engine relative to current_exe(), which follows
+  # /usr/bin symlinks to the real executable in /usr/lib/nuvio-rs.
+  install -Dm755 "$srcdir/target/release/nuvio-gpui" "$pkgdir/usr/lib/$pkgname/$pkgname"
+  install -Dm644 "$srcdir/$pkgname-libnuvio_engine.so" \
+    "$pkgdir/usr/lib/$pkgname/binaries/libnuvio_engine.so"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s "/usr/lib/$pkgname/$pkgname" "$pkgdir/usr/bin/$pkgname"
+
   install -Dm644 apps/desktop-gpui/assets/icons/icon.png \
     "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.github.haaihond.NuvioRs.png"
   install -Dm644 "$srcdir/io.github.haaihond.NuvioRs.desktop" \
