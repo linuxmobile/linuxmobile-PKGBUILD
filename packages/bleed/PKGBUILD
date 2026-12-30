@@ -108,15 +108,15 @@ build() {
     --with-cli \
     --skip-deps \
     --blood-src "$srcdir/blood-src" \
-    --out "$srcdir/bleed-build"
+    --out "$srcdir/bleed-bin/bleed-desktop"
 }
 
 package() {
   cd "$_srcdir"
   local web="$srcdir/Bleed.AppDir"
 
-  install -Dm755 "$srcdir/bleed-build/bleed-desktop" "$pkgdir/usr/bin/bleed-desktop"
-  install -Dm755 "$srcdir/bleed-build/bleed" "$pkgdir/usr/bin/bleed"
+  install -Dm755 "$srcdir/bleed-bin/bleed-desktop" "$pkgdir/usr/bin/bleed-desktop"
+  install -Dm755 "$srcdir/bleed-bin/bleed" "$pkgdir/usr/bin/bleed"
 
   install -Dm644 apps/desktop/packaging/linux/bleed.desktop \
     -t "$pkgdir/usr/share/applications/"

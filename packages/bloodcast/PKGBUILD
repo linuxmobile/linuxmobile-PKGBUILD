@@ -130,6 +130,7 @@ package() {
   install -Dm755 "$srcdir/bloodcast" "$appdir/bloodcast"
   install -Dm755 "$srcdir/ears-build/bloodcast-ears" "$appdir/bloodcast-ears"
   install -Dm755 "$srcdir/wgpu/lib/libwgpu_native.so" "$appdir/libwgpu_native.so"
+  install -dm755 "$pkgdir/usr/bin"
   ln -s "../lib/$pkgname/bloodcast" "$pkgdir/usr/bin/bloodcast"
 
   # Distro builds do not self-update.
