@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=hyperbox
-pkgver=0.1.85
+pkgver=0.1.87
 pkgrel=1
 pkgdesc='Hyper fast email client for the modern human, written in Rust'
 arch=('x86_64')
@@ -31,7 +31,7 @@ optdepends=(
 conflicts=('hyperbox-bin')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('99871bd08156e2800d56966d870e1b26d10592f168df39252621c1769e6cd686')
+sha256sums=('1686ebe41525fbd2a90d2944ee709db79c8a8f6a8ff06c6ee1b42ec57e1c1f15')
 
 _srcdir="${pkgname}-${pkgver}"
 

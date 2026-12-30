@@ -1,6 +1,6 @@
 pkgbase = isocast
 	pkgdesc = Screen and camera recorder that records every source as its own file
-	pkgver = 0.0.17.r1.g7b0ca43
+	pkgver = 0.0.18.r8.g2fe3bc6
 	pkgrel = 1
 	url = https://github.com/anomalyco/isocast
 	arch = x86_64
