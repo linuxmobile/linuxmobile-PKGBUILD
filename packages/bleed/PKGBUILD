@@ -128,8 +128,9 @@ package() {
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/bleed.svg"
 
   # find_assets_dir() and the CLI resolve these next to ../share/bleed from /usr/bin.
-  cp -r "$web/usr/share/bleed/public" "$pkgdir/usr/share/bleed/"
-  cp -r "$web/usr/share/bleed/dist" "$pkgdir/usr/share/bleed/"
+  install -dm755 "$pkgdir/usr/share/bleed"
+  cp -r "$web/usr/share/bleed/public" "$web/usr/share/bleed/dist" \
+    -t "$pkgdir/usr/share/bleed/"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 pkg/web/LICENSE.blood-web \
