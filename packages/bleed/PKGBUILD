@@ -73,7 +73,7 @@ prepare() {
   ./scripts/fetch-desktop-deps.sh \
     --platform linux-x86_64 \
     --cache-dir "$srcdir/deps-cache" \
-    --dest "$_srcdir/apps/desktop/bleed/third_party/dawn"
+    --dest "$PWD/apps/desktop/bleed/third_party/dawn"
 
   # Upstream hardcodes Debian's glibconfig.h include path.
   sed -i 's|/usr/lib/x86_64-linux-gnu/glib-2.0/include|/usr/lib/glib-2.0/include|' \

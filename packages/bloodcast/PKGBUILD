@@ -80,14 +80,6 @@ prepare() {
   mkdir -p "$srcdir/wgpu"
   bsdtar -xf "$srcdir/wgpu-linux-x86_64-release.zip" -C "$srcdir/wgpu"
 
-  # Blood's ui package looks for wgpu-native headers and libraries in /usr/local.
-  # Feed it from $srcdir instead without touching the host filesystem.
-  cat > "$srcdir/clang" <<EOF
-#!/bin/sh
-exec /usr/bin/clang -I"$srcdir/wgpu/include" -L"$srcdir/wgpu/lib" "\$@"
-EOF
-  chmod 755 "$srcdir/clang"
-
   # Blood requires its caches outside any git checkout; $srcdir is inside one in CI.
   local cache_root
   cache_root="$(mktemp -d /tmp/bloodcast-blood.XXXXXX)"
@@ -100,9 +92,15 @@ build() {
   local cache_root
   cache_root="$(cat "$srcdir/.blood-cache-dir")"
 
+  # Blood confines external C packages (its ui package) to system header roots;
+  # /usr/local/include is allowed, as in upstream's scripts/wgpu.sh.
+  sudo install -dm755 /usr/local/include/webgpu /usr/local/lib
+  sudo install -m644 "$srcdir/wgpu/include/webgpu/"*.h -t /usr/local/include/webgpu/
+  sudo install -m755 "$srcdir/wgpu/lib/libwgpu_native.so" -t /usr/local/lib/
+
   export BLOOD_TOOLCHAIN=local
   export BLOOD_BIN="$srcdir/blood-toolchain/blood"
-  export BLOOD_CC="$srcdir/clang"
+  export BLOOD_CC=clang
   # Upstream's Linux build uses BLOOD_CPU=generic for old Ubuntu; pin v3 here.
   export BLOOD_CPU=x86-64-v3
   export BLOOD_CACHE_DIR="$cache_root/cache"
