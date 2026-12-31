@@ -39,6 +39,7 @@ ps_mem|any||Python script; arch=any.
 rgrc|required||Rust source build with x86-64-v3 target and linker flags.
 rfn|required||Rust source build with x86-64-v3 target and linker flags.
 rhun|review||Hand-written assembly build; instruction-set usage is not audited or pinned here.
+sheet|upstream||Official Linux x64 release archive; prebuilt Rust binaries are not rebuilt here.
 sonora|required||Rust source build with x86-64-v3 target and linker flags.
 sung-next|required||Rust source build with x86-64-v3 target and linker flags.
 syswatch|required||Rust source build with x86-64-v3 target and linker flags.

@@ -1,0 +1,66 @@
+# Maintainer: Braian A. Diez <bdiez19@gmail.com>
+pkgname=sheet
+pkgver=1.8.1
+pkgrel=1
+pkgdesc='Local-first infinite-canvas UI design app with interactive prototypes and MCP editing'
+arch=('x86_64')
+url='https://github.com/DeepanshuMishraa/sheet'
+license=('MIT')
+depends=(
+  'fontconfig'
+  'gcc-libs'
+  'glibc'
+  'hicolor-icon-theme'
+  'libx11'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'vulkan-icd-loader'
+  'wayland'
+)
+optdepends=(
+  'vulkan-driver: Vulkan rendering driver'
+  'xdg-desktop-portal: file picker and desktop integration'
+)
+options=('!strip')
+# A source build needs Rust 1.99.1, wasm-bindgen and bun to embed the web editor;
+# repackage upstream's official Linux x64 release instead.
+source=("${pkgname}-${pkgver}.tar.zst::${url}/releases/download/v${pkgver}/Sheet-linux-x64.tar.zst"
+        'design.sheet.desktop')
+sha256sums=('f4f0238574909117824bc857c0a5757964646e653c311f2bdcea8c48c3874139'
+            'c28d412f6960acb6915a253b0245782d7d4c36be3b5629a044781916640a84be')
+
+_srcdir='Sheet-linux-x64'
+
+prepare() {
+  mkdir -p "$_srcdir"
+  bsdtar -xf "$srcdir/${pkgname}-${pkgver}.tar.zst" -C "$_srcdir"
+}
+
+package() {
+  local appdir="$pkgdir/usr/lib/$pkgname" icon size
+
+  # sheet-mcp finds sheet next to itself, so both binaries share one directory.
+  install -Dm755 "$srcdir/$_srcdir/bin/sheet" "$appdir/sheet"
+  install -Dm755 "$srcdir/$_srcdir/bin/sheet-mcp" "$appdir/sheet-mcp"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s "../lib/$pkgname/sheet" "$pkgdir/usr/bin/sheet"
+  ln -s "../lib/$pkgname/sheet-mcp" "$pkgdir/usr/bin/sheet-mcp"
+
+  # Skip upstream's install.json, files.txt and install-desktop.sh: they drive
+  # in-app self-updates and user-local registration, neither of which belongs
+  # in a distro package.
+  install -Dm644 "$startdir/design.sheet.desktop" \
+    "$pkgdir/usr/share/applications/design.sheet.desktop"
+  for icon in "$srcdir/$_srcdir"/icons/*.png; do
+    size="${icon##*/}"
+    install -Dm644 "$icon" \
+      "$pkgdir/usr/share/icons/hicolor/${size%.png}/apps/design.sheet.png"
+  done
+
+  install -Dm644 "$srcdir/$_srcdir/LICENSE" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/$_srcdir/LICENSE-paper-shaders" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE-paper-shaders"
+  cp -a "$srcdir/$_srcdir/licenses" "$pkgdir/usr/share/licenses/$pkgname/third-party"
+}

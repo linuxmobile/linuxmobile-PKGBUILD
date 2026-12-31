@@ -76,6 +76,7 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | rgrc | Rust | Enforced by CI (ELF ISA note) |
 | rfn | Rust | Enforced by CI (ELF ISA note) |
 | rhun | Assembly | Review required; ISA audit/tuning pending |
+| sheet | Upstream Linux archive | Upstream binary; not guaranteed |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
 | sung-next | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |

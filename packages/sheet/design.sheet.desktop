@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sheet
+Comment=Local-first infinite-canvas UI design tool
+Exec=sheet
+Icon=design.sheet
+StartupWMClass=design.sheet
+Terminal=false
+Categories=Graphics;

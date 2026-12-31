@@ -47,6 +47,7 @@ PAYLOADS = {
     "rgrc": "Rust",
     "rfn": "Rust",
     "rhun": "Assembly",
+    "sheet": "Upstream Linux archive",
     "sonora": "Rust",
     "sung-next": "Rust",
     "syswatch": "Rust",
