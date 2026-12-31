@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=sung-next
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Music player for YouTube Music, local files and music servers'
 arch=('x86_64')
@@ -36,7 +36,7 @@ optdepends=(
 )
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6c8d046c6824220feab676074b13362b85c003df0cb198db87a4466921e2c33f')
+sha256sums=('b4b8a30407b8c340c470046e2b0de93cc8013dd960a23d5a5a6fafe46b714945')
 
 _srcdir="Sung-${pkgver}"
 

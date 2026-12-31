@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=kopuz
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='A modern music player, with the kopuzd daemon it runs on'
 arch=('x86_64')
@@ -30,7 +30,7 @@ optdepends=('ffmpeg: converting YouTube downloads to MP3, FLAC or WAV')
 provides=('kopuzd')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v${pkgver}/kopuz-${pkgver}-src.tar.gz")
-sha256sums=('e3b2ca4fc62d3dd7f435f17b9c25a670ac6dc68b75795d1480bf24e5e2c48b16')
+sha256sums=('c7124f242ffc7b4151b6a324bfa01455d9035aaf6d9eed77dfc48ea468896477')
 
 _srcdir="${pkgname}-${pkgver}"
 

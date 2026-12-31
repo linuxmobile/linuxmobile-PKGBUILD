@@ -1,7 +1,7 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=nuvio-rs
-pkgver=0.1.0_beta.3
-pkgrel=2
+pkgver=0.1.0_beta.4
+pkgrel=1
 pkgdesc='Native desktop client for Nuvio, built with Rust, GPUI and libmpv'
 arch=('x86_64')
 url='https://github.com/haaihond/NuvioDesktop-rs'
@@ -43,7 +43,7 @@ options=('!lto' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz"
         "io.github.haaihond.NuvioRs.desktop"
         "${pkgname}-libnuvio_engine.so::https://raw.githubusercontent.com/NuvioMedia/NuvioDesktop/${_engine_commit}/${_engine_path}")
-sha256sums=('19d395858eea3a227416956a3d49b8ddf8abc97acca747ba73b149085ad43fc1'
+sha256sums=('4c24f826601a6eb5173a06d404595fa768fdef88febb2ca84f3f8b2c7857ee1e'
             'c2f7fc87ad8aeda1b95ba23fa350d458d32b8d65028de40c7ff0b71fe5202c6f'
             '5aafc4cd8bbe862444a175b77d0cc4ef2bd99583069034d35870cfa6ccf8dedf')
 

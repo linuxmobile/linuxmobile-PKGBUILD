@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=xibe
-pkgver=0.9.87
+pkgver=0.9.88
 pkgrel=1
 pkgdesc='Fast native C++ coding agent harness for the terminal'
 _simdjson_ver=3.10.1
@@ -33,7 +33,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
   "simdjson-${_simdjson_ver}.tar.gz::https://github.com/simdjson/simdjson/archive/refs/tags/v${_simdjson_ver}.tar.gz"
 )
-sha256sums=('528e5a3d402ef573fc2f13f15eebf0d0cb73bf55bb1d4d86c590ad6c72733774'
+sha256sums=('a122512930ba87ff46cfc969e9cfcbd39aab7b74fe0f4b8165ef1d3ab30b3a17'
             '1e8f881cb2c0f626c56cd3665832f1e97b9d4ffc648ad9e1067c134862bba060')
 
 _srcdir="${pkgname}-${pkgver}"

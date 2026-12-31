@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=dux-files
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc='File manager for Wayland from Dux Labs'
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
   "dux-qml-common-${_qml_common_sha}.tar.gz::https://github.com/duxlabs-dev/dux-qml-common/archive/${_qml_common_sha}.tar.gz"
   "dux-qt-runtime-${_qt_runtime_sha}.tar.gz::https://github.com/duxlabs-dev/dux-qt-runtime/archive/${_qt_runtime_sha}.tar.gz"
 )
-sha256sums=('649295d48ddd620055ed28b967a6cad008ad77a943c824c8b43cdd56d7930078'
+sha256sums=('bba630ee9a38a226ec6ed3eef24057911f0d0f2f9a6e0f0127cb64c1612bf4ce'
             '03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b'
             'ad85a9a0dcfcb9967e658e1def7756defa48f2343870719e851ddf4450169d98')
 
