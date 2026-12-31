@@ -1,7 +1,7 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=bloodcast
 pkgver=0.9.1_alpha
-pkgrel=1
+pkgrel=2
 pkgdesc='Wayland screen recorder that follows your clicks with the camera'
 arch=('x86_64')
 url='https://bloodcast.alexeira.com'
@@ -137,7 +137,10 @@ package() {
   printf '{"version":"%s","build":0,"commit":"","feed":""}\n' "${pkgver//_/-}" \
     > "$appdir/RELEASE.json"
 
-  cp -r assets/fonts assets/news assets/mark.png assets/icon.png "$appdir/"
+  # asset_dir() resolves assets beside the binary (/usr/lib/bloodcast/assets).
+  install -dm755 "$appdir/assets"
+  cp -r assets/fonts assets/news assets/mark.png assets/icon.png \
+    -t "$appdir/assets/"
   install -Dm644 assets/linux/bloodcast.desktop \
     -t "$pkgdir/usr/share/applications/"
   install -Dm644 assets/icon.png \
