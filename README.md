@@ -60,7 +60,6 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | hyperbox | Rust, Qt/C++ | Enforced by CI (ELF ISA note) |
 | isocast | Rust | Enforced by CI (ELF ISA note) |
 | kernwatch | Rust | Enforced by CI (ELF ISA note) |
-| kopuz | Rust | Enforced by CI (ELF ISA note) |
 | ladybird | Upstream Debian package | Upstream binary; not guaranteed |
 | mandara-shell | Rust | Enforced by CI (ELF ISA note) |
 | microsoft-edge-beta | Upstream Debian package | Upstream binary; not guaranteed |
@@ -78,7 +77,6 @@ The repository targets **x86-64-v3 CPUs**. `arch=('x86_64')` in pacman metadata 
 | rhun | Assembly | Review required; ISA audit/tuning pending |
 | sheet | Upstream Linux archive | Upstream binary; not guaranteed |
 | sonora | Rust | Enforced by CI (ELF ISA note) |
-| sung-next | Rust | Enforced by CI (ELF ISA note) |
 | syswatch | Rust | Enforced by CI (ELF ISA note) |
 | twitch-hls-client | Rust | Enforced by CI (ELF ISA note) |
 | xibe | CMake/C++ | Enforced by CI (ELF ISA note) |

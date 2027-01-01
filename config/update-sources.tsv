@@ -41,7 +41,6 @@ hibiki	github	linuxmobile/hibiki	v	-
 hyperbox	github	daedlock/hyperbox	v	-
 isocast	vcs	-	-	-
 kernwatch	github	matthart1983/kernwatch	v	-
-kopuz	github	Kopuz-org/kopuz	v	match=^1\.
 ladybird	ladybird	-	-	-
 mandara-shell	vcs	-	-	-
 microsoft-edge-beta	edge	-	-	-
@@ -59,7 +58,6 @@ rfn	github	Aashman16wi/rfn	v	-
 rhun	github	vshvedov/rhun	v	-
 sheet	github	DeepanshuMishraa/sheet	v	-
 sonora	github	sonorahq/sonora	v	-
-sung-next	github	yappologistic/Sung	v	-
 syswatch	github	matthart1983/syswatch	v	-
 twitch-hls-client	github	2bc4/twitch-hls-client	-	-
 xibe	github	xibe-ai/xibe	v	-
