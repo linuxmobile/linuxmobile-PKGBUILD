@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=sheet
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='Local-first infinite-canvas UI design app with interactive prototypes and MCP editing'
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!strip')
 # repackage upstream's official Linux x64 release instead.
 source=("${pkgname}-${pkgver}.tar.zst::${url}/releases/download/v${pkgver}/Sheet-linux-x64.tar.zst"
         'design.sheet.desktop')
-sha256sums=('f4f0238574909117824bc857c0a5757964646e653c311f2bdcea8c48c3874139'
+sha256sums=('78f78581860a227ba125bbccc50afb6b32b2ab77ca73f4d03d3e9d74c17ad98c'
             'c28d412f6960acb6915a253b0245782d7d4c36be3b5629a044781916640a84be')
 
 _srcdir='Sheet-linux-x64'

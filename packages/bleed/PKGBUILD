@@ -1,6 +1,6 @@
 # Maintainer: Braian A. Diez <bdiez19@gmail.com>
 pkgname=bleed
-pkgver=0.1.0_alpha.11
+pkgver=0.1.0_alpha.14
 pkgrel=1
 pkgdesc='Design tool with layout, photo editing and live shaders on one canvas'
 arch=('x86_64')
@@ -50,13 +50,11 @@ source=(
   # data; the native ELF binaries are compiled from the tagged source below.
   "${pkgname}-web-${pkgver}.tar.gz::${url}/releases/download/${_tag}/Bleed-linux-x86_64.tar.gz"
 )
-sha256sums=(
-  'bf41a5201d1fa7f8e9507f61e71a42ca495e39dbabe9b1cf6e8f7614d9f4d06d'
-  '0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84'
-  'SKIP'
-  '474cba0ceda436542886c0c253f4a0d0ddb5342a9d015b841314697302a79821'
-  '3dbb50b2eb351071d831e66907b83de9f7761ae65bd1c35bc34cba5fdf40ac44'
-)
+sha256sums=('525db252ab82c25b6d6761600e0f41bbc1c969a357bb03d13412eb353455e6e2'
+            '0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84'
+            '04ec666374f1c385e6e5b8304fbae5a1886c1ba6c62a05964557d0769570e16c'
+            '474cba0ceda436542886c0c253f4a0d0ddb5342a9d015b841314697302a79821'
+            'a5cc72ebc91912754966d9d088b3d6ad77bcb33bbb3ac203b684a4408e48f7a7')
 
 _srcdir="${pkgname}-${_tag#v}"
 
