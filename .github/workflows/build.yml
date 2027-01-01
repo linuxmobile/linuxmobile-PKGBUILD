@@ -272,6 +272,20 @@ jobs:
               fi
             done
           fi
+          # Keep only the newest archive per package. Older versions left in
+          # repo/ would otherwise be re-added in glob order and stay in the
+          # release forever because the grace deletion sees them as present.
+          declare -A names=()
+          for published in repo/*.pkg.tar.zst; do
+            names["$(pkgname_of "$(basename "$published")")"]=1
+          done
+          for name in "${!names[@]}"; do
+            mapfile -t versions < <(find repo -maxdepth 1 -name "${name}-*.pkg.tar.zst" | sort -V)
+            if ((${#versions[@]} > 1)); then
+              printf 'Dropping older version of %s\n' "$name"
+              rm -f "${versions[@]:0:${#versions[@]}-1}"
+            fi
+          done
           docker run --rm -v "$PWD/repo:/repo" archlinux:latest bash -c '
             cd /repo
             repo-add linuxmobile.db.tar.zst *.pkg.tar.zst
@@ -291,6 +305,18 @@ jobs:
         run: |
           gh release view repo >/dev/null 2>&1 || gh release create repo --title "linuxmobile repository" --notes "Rolling pacman repository."
 
+          retry() {
+            local attempt=1
+            until "$@"; do
+              if ((attempt >= 4)); then
+                return 1
+              fi
+              echo "Retrying ($attempt): $*"
+              sleep $((attempt * 5))
+              ((attempt += 1))
+            done
+          }
+
           cutoff=$(date -u -d "-${ASSET_GRACE_HOURS} hours" +%s)
           while IFS=$'\t' read -r asset updated; do
             [ -n "$asset" ] || continue
@@ -303,15 +329,27 @@ jobs:
             published_at=$(date -u -d "$updated" +%s 2>/dev/null) || continue
             if [ "$published_at" -lt "$cutoff" ]; then
               echo "Deleting stale release asset: $asset"
-              gh release delete-asset repo "$asset" -y || true
+              retry gh release delete-asset repo "$asset" -y || true
             fi
           done < <(gh release view repo --json assets --jq '.assets[] | [.name, .updatedAt] | @tsv')
 
           # Upload archives before the databases: a client that sees a new db
           # must never ask for an archive that has not finished uploading.
-          mapfile -t archives < <(find repo -maxdepth 1 -name '*.pkg.tar.zst' -print | sort)
-          gh release upload repo "${archives[@]}" --clobber
-          gh release upload repo repo/linuxmobile.db repo/linuxmobile.files --clobber
+          # Only upload archives missing from the release: re-uploading every
+          # existing asset with --clobber deletes files clients may be fetching
+          # and hammers the GitHub API (which can return HTTP 500).
+          mapfile -t archives < <(find repo -maxdepth 1 -name '*.pkg.tar.zst' -printf '%f\n' | sort)
+          published="$(gh release view repo --json assets --jq '.assets[].name')"
+          upload=()
+          for archive in "${archives[@]}"; do
+            if ! grep -Fxq -- "$archive" <<< "$published"; then
+              upload+=("repo/$archive")
+            fi
+          done
+          if ((${#upload[@]} > 0)); then
+            retry gh release upload repo "${upload[@]}" --clobber
+          fi
+          retry gh release upload repo repo/linuxmobile.db repo/linuxmobile.files --clobber
       - name: Assert all packages built
         if: contains(needs.build.result, 'failure')
         run: |
